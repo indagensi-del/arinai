@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Sata Morr — AI Automation &amp; Website untuk Bisnes Yang Nak Bergerak Laju</title>
+<meta name="description" content="Sata Morr bina sistem AI automation, website dan chatbot yang bekerja 24/7 untuk bisnes anda. Lead ditangkap automatik, follow-up tak pernah tertinggal, website laju dan menjual." />
+<meta name="theme-color" content="#05060a" />
+<meta property="og:title" content="Sata Morr — AI Automation &amp; Website" />
+<meta property="og:description" content="Sistem AI yang jawab lead, follow-up dan tutup sale sementara anda tidur." />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◈</text></svg>" />
+<style>
+/* ============================================================
+   SATA MORR — Design tokens
+   ============================================================ */
+:root{
+  --bg:#05060a;
+  --bg-2:#080a12;
+  --surface:rgba(255,255,255,.032);
+  --surface-2:rgba(255,255,255,.055);
+  --line:rgba(255,255,255,.09);
+  --line-soft:rgba(255,255,255,.055);
+
+  --ink:#f4f6fb;
+  --ink-2:#a7aec4;
+  --ink-3:#6f7893;
+
+  --cyan:#38e0f5;
+  --violet:#8b5cf6;
+  --indigo:#5b7cfa;
+  --mint:#4ade80;
+  --amber:#fbbf24;
+
+  --grad: linear-gradient(120deg,#38e0f5 0%,#5b7cfa 45%,#a855f7 100%);
+  --grad-soft: linear-gradient(120deg,rgba(56,224,245,.14),rgba(168,85,247,.14));
+
+  --r-sm:12px; --r-md:18px; --r-lg:26px; --r-xl:34px;
+  --shadow: 0 30px 80px -30px rgba(0,0,0,.9);
+  --glow: 0 0 0 1px rgba(139,92,246,.25), 0 24px 70px -24px rgba(91,124,250,.55);
+
+  --maxw:1180px;
+  --ease:cubic-bezier(.22,.68,.24,1);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-size:16.5px;line-height:1.7;letter-spacing:-.005em;
+  overflow-x:hidden;-webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4,.font-display{font-family:'Sora','Inter',sans-serif;letter-spacing:-.035em;line-height:1.08;font-weight:600}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+::selection{background:rgba(139,92,246,.4);color:#fff}
+
+/* scrollbar */
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:#05060a}
+::-webkit-scrollbar-thumb{background:#20242f;border-radius:20px;border:2px solid #05060a}
+::-webkit-scrollbar-thumb:hover{background:#333949}
+
+/* ============================================================
+   Atmosfera latar
+   ============================================================ */
+.bg-canvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+#neural{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.aurora{position:absolute;border-radius:50%;filter:blur(120px);opacity:.5;will-change:transform}
+.aurora.a1{width:620px;height:620px;background:radial-gradient(circle,rgba(56,224,245,.34),transparent 65%);top:-220px;left:-160px;animation:drift1 24s var(--ease) infinite alternate}
+.aurora.a2{width:700px;height:700px;background:radial-gradient(circle,rgba(139,92,246,.32),transparent 65%);top:8%;right:-260px;animation:drift2 30s var(--ease) infinite alternate}
+.aurora.a3{width:560px;height:560px;background:radial-gradient(circle,rgba(91,124,250,.2),transparent 65%);bottom:-220px;left:28%;animation:drift1 27s var(--ease) infinite alternate-reverse}
+@keyframes drift1{to{transform:translate3d(120px,90px,0) scale(1.15)}}
+@keyframes drift2{to{transform:translate3d(-130px,70px,0) scale(1.1)}}
+
+.grid-overlay{
+  position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+  background-size:72px 72px;
+  mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 20%,transparent 78%);
+  -webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 20%,transparent 78%);
+}
+.noise{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.035;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ============================================================
+   Layout primitives
+   ============================================================ */
+.wrap{width:min(var(--maxw),92vw);margin-inline:auto;position:relative;z-index:2}
+section{position:relative;z-index:2;padding:clamp(72px,10vw,132px) 0;scroll-margin-top:86px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ink-2);padding:7px 15px;border:1px solid var(--line);
+  border-radius:100px;background:var(--surface);backdrop-filter:blur(12px);
+}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.75)}}
+
+.h-sec{font-size:clamp(30px,4.6vw,53px);margin:22px 0 16px;font-weight:600}
+.lead{color:var(--ink-2);font-size:clamp(15.5px,1.6vw,18.5px);max-width:60ch;line-height:1.75;font-weight:300}
+.sec-head{max-width:760px}
+.sec-head.center{margin-inline:auto;text-align:center}
+.sec-head.center .lead{margin-inline:auto}
+
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.muted{color:var(--ink-3)}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.82em;letter-spacing:0}
+
+/* Butang */
+.btn{
+  --b:transparent;
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:15px 28px;border-radius:100px;font-weight:600;font-size:15px;
+  border:1px solid var(--b);cursor:pointer;position:relative;overflow:hidden;
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease),background .3s,border-color .3s;
+  white-space:nowrap;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--grad);color:#06070d;box-shadow:0 14px 40px -14px rgba(91,124,250,.85)}
+.btn-primary::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 20%,rgba(255,255,255,.55) 50%,transparent 80%);transform:translateX(-130%);transition:transform .7s var(--ease)}
+.btn-primary:hover::after{transform:translateX(130%)}
+.btn-primary:hover{box-shadow:0 20px 55px -14px rgba(91,124,250,1)}
+.btn-ghost{background:var(--surface);color:var(--ink);--b:var(--line);backdrop-filter:blur(14px)}
+.btn-ghost:hover{background:var(--surface-2);--b:rgba(255,255,255,.2)}
+.btn-lg{padding:18px 34px;font-size:16px}
+.btn-block{width:100%}
+
+/* Kad kaca */
+.card{
+  position:relative;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r-lg);backdrop-filter:blur(18px);overflow:hidden;
+  transition:transform .5s var(--ease),border-color .4s,background .4s;
+}
+.card::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;opacity:0;transition:opacity .45s;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(139,92,246,.13),transparent 60%);
+  pointer-events:none;
+}
+.card:hover{transform:translateY(-5px);border-color:rgba(255,255,255,.17);background:var(--surface-2)}
+.card:hover::before{opacity:1}
+
+/* Reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .85s var(--ease),transform .85s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .aurora,.eyebrow .dot{animation:none}
+  html{scroll-behavior:auto}
+}
+
+/* ============================================================
+   Progress + Nav
+   ============================================================ */
+.progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--grad);z-index:100;box-shadow:0 0 14px rgba(91,124,250,.8)}
+
+header.nav{position:fixed;top:0;left:0;right:0;z-index:90;transition:all .4s var(--ease);padding:16px 0}
+header.nav.scrolled{padding:10px 0;background:rgba(5,6,10,.72);backdrop-filter:blur(22px) saturate(150%);border-bottom:1px solid var(--line-soft)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:11px;font-family:'Sora';font-weight:700;font-size:18.5px;letter-spacing:-.04em}
+.logo-mark{
+  width:36px;height:36px;border-radius:11px;display:grid;place-items:center;flex:none;
+  background:var(--grad);color:#06070d;font-size:17px;font-weight:800;
+  box-shadow:0 0 0 1px rgba(255,255,255,.12),0 10px 26px -10px rgba(91,124,250,.9);
+}
+.logo small{display:block;font-family:'Inter';font-size:9.5px;font-weight:500;letter-spacing:.24em;color:var(--ink-3);text-transform:uppercase;margin-top:-4px}
+.nav-links{display:flex;gap:4px;align-items:center}
+.nav-links a{padding:9px 15px;font-size:14.5px;color:var(--ink-2);border-radius:100px;transition:color .25s,background .25s}
+.nav-links a:hover{color:var(--ink);background:var(--surface)}
+.nav-cta{display:flex;align-items:center;gap:10px}
+.burger{display:none;width:42px;height:42px;border-radius:12px;background:var(--surface);border:1px solid var(--line);color:var(--ink);align-items:center;justify-content:center;cursor:pointer}
+.burger span{display:block;width:17px;height:1.6px;background:currentColor;position:relative;transition:.3s}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:17px;height:1.6px;background:currentColor;transition:.3s}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.burger.open span{background:transparent}
+.burger.open span::before{transform:rotate(45deg);top:0}
+.burger.open span::after{transform:rotate(-45deg);top:0}
+
+.mobile-menu{
+  position:fixed;inset:0 0 0 auto;width:min(340px,86vw);z-index:95;
+  background:rgba(8,10,18,.96);backdrop-filter:blur(26px);border-left:1px solid var(--line);
+  transform:translateX(102%);transition:transform .45s var(--ease);
+  padding:96px 26px 32px;display:flex;flex-direction:column;gap:6px;
+}
+.mobile-menu.open{transform:none}
+.mobile-menu a{padding:14px 16px;border-radius:14px;color:var(--ink-2);font-size:16px;border:1px solid transparent}
+.mobile-menu a:hover{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.mobile-menu .btn{margin-top:14px}
+
+/* ============================================================
+   Hero
+   ============================================================ */
+.hero{padding-top:clamp(130px,17vw,190px);padding-bottom:clamp(60px,8vw,90px)}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(32px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(38px,6.6vw,74px);margin:26px 0 22px;font-weight:600;letter-spacing:-.045em}
+.hero h1 .line{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.hero h1 .line > span{display:block;animation:riseIn 1s var(--ease) both}
+.hero h1 .line:nth-child(2) > span{animation-delay:.12s}
+.hero h1 .line:nth-child(3) > span{animation-delay:.24s}
+@keyframes riseIn{from{transform:translateY(105%);opacity:0}to{transform:none;opacity:1}}
+.hero .lead{font-size:clamp(16px,1.75vw,19.5px);max-width:53ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:13px;margin:34px 0 26px}
+.hero-note{display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--ink-3)}
+.hero-note svg{color:var(--mint);flex:none}
+
+.stat-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:44px;border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;background:var(--line-soft)}
+.stat{background:rgba(8,10,18,.72);padding:20px 18px;backdrop-filter:blur(10px)}
+.stat b{display:block;font-family:'Sora';font-size:clamp(24px,3.2vw,33px);font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.04em}
+.stat span{font-size:12.5px;color:var(--ink-3);line-height:1.45;display:block;margin-top:4px}
+
+/* Panel visual hero */
+.hero-visual{position:relative;perspective:1400px}
+.panel{
+  background:linear-gradient(160deg,rgba(20,24,38,.92),rgba(9,11,20,.94));
+  border:1px solid var(--line);border-radius:var(--r-xl);padding:20px;
+  box-shadow:var(--shadow),0 0 0 1px rgba(139,92,246,.1);
+  transform:rotateY(-7deg) rotateX(4deg);transition:transform .8s var(--ease);
+}
+.hero-visual:hover .panel{transform:rotateY(-3deg) rotateX(2deg)}
+.panel-bar{display:flex;align-items:center;gap:7px;padding-bottom:15px;border-bottom:1px solid var(--line-soft);margin-bottom:16px}
+.panel-bar i{width:9px;height:9px;border-radius:50%;background:#2c3245}
+.panel-bar i:first-child{background:#ff5f57}.panel-bar i:nth-child(2){background:#febc2e}.panel-bar i:nth-child(3){background:#28c840}
+.panel-bar .title{margin-left:8px;font-size:11.5px;color:var(--ink-3);letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.flow{display:flex;flex-direction:column;gap:10px}
+.node{
+  display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:14px;
+  background:rgba(255,255,255,.035);border:1px solid var(--line-soft);
+  animation:nodeIn .6s var(--ease) both;
+}
+.node:nth-child(1){animation-delay:.4s}.node:nth-child(2){animation-delay:.55s}
+.node:nth-child(3){animation-delay:.7s}.node:nth-child(4){animation-delay:.85s}
+.node:nth-child(5){animation-delay:1s}
+@keyframes nodeIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.node .ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;font-size:15px;background:var(--grad-soft);border:1px solid var(--line)}
+.node .txt{flex:1;min-width:0}
+.node .txt b{display:block;font-size:13.5px;font-weight:600;letter-spacing:-.01em}
+.node .txt span{font-size:11.5px;color:var(--ink-3);display:block;line-height:1.4}
+.node .tick{width:20px;height:20px;border-radius:50%;background:rgba(74,222,128,.14);color:var(--mint);display:grid;place-items:center;font-size:11px;flex:none;border:1px solid rgba(74,222,128,.3)}
+.node.live .tick{background:rgba(56,224,245,.14);color:var(--cyan);border-color:rgba(56,224,245,.3);animation:pulse 1.6s infinite}
+.panel-foot{margin-top:16px;padding-top:14px;border-top:1px solid var(--line-soft);display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--ink-3)}
+.panel-foot .live-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--mint);margin-right:6px;box-shadow:0 0 10px var(--mint);animation:pulse 2s infinite}
+
+.float-chip{
+  position:absolute;padding:11px 15px;border-radius:14px;font-size:12.5px;font-weight:600;
+  background:rgba(12,15,26,.9);border:1px solid var(--line);backdrop-filter:blur(16px);
+  box-shadow:0 18px 40px -18px rgba(0,0,0,.9);display:flex;align-items:center;gap:9px;
+}
+.float-chip.c1{top:-22px;right:-10px;animation:floaty 6s ease-in-out infinite}
+.float-chip.c2{bottom:-24px;left:-24px;animation:floaty 7.5s ease-in-out infinite reverse}
+.float-chip b{color:var(--mint)}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+
+/* Marquee */
+.marquee{overflow:hidden;border-block:1px solid var(--line-soft);padding:22px 0;background:rgba(255,255,255,.014);position:relative;z-index:2}
+.marquee::before,.marquee::after{content:"";position:absolute;top:0;bottom:0;width:130px;z-index:2;pointer-events:none}
+.marquee::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
+.marquee::after{right:0;background:linear-gradient(270deg,var(--bg),transparent)}
+.marquee-track{display:flex;gap:52px;width:max-content;animation:slide 34s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+.marquee-track span{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink-3);font-weight:500;white-space:nowrap;letter-spacing:.01em}
+.marquee-track span::before{content:"◈";color:rgba(139,92,246,.6);font-size:11px}
+
+/* ============================================================
+   Masalah
+   ============================================================ */
+.pain-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:16px;margin-top:52px}
+.pain{padding:26px 24px;border-radius:var(--r-md);background:rgba(255,255,255,.026);border:1px solid var(--line-soft);transition:.4s var(--ease)}
+.pain:hover{border-color:rgba(251,191,36,.28);background:rgba(251,191,36,.045);transform:translateY(-4px)}
+.pain .n{font-family:'JetBrains Mono';font-size:11.5px;color:var(--amber);letter-spacing:.14em;margin-bottom:12px;display:block}
+.pain h4{font-size:17px;margin:0 0 9px;font-weight:600}
+.pain p{margin:0;font-size:14.3px;color:var(--ink-3);line-height:1.68}
+.pain-after{margin-top:34px;padding:24px 26px;border-radius:var(--r-md);border:1px solid rgba(74,222,128,.24);background:linear-gradient(120deg,rgba(74,222,128,.07),rgba(56,224,245,.045));display:flex;gap:16px;align-items:flex-start}
+.pain-after .badge{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(74,222,128,.15);color:var(--mint);font-size:19px;border:1px solid rgba(74,222,128,.3)}
+.pain-after p{margin:0;font-size:15.5px;color:var(--ink-2)}
+.pain-after strong{color:var(--ink)}
+
+/* ============================================================
+   Servis
+   ============================================================ */
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:18px;margin-top:56px}
+.svc{padding:30px 28px 28px;display:flex;flex-direction:column}
+.svc .ico-wrap{
+  width:52px;height:52px;border-radius:15px;display:grid;place-items:center;margin-bottom:20px;
+  background:var(--grad-soft);border:1px solid var(--line);color:var(--cyan);position:relative;
+}
+.svc .ico-wrap::after{content:"";position:absolute;inset:-1px;border-radius:inherit;background:var(--grad);opacity:0;transition:opacity .4s;z-index:-1;filter:blur(9px)}
+.svc:hover .ico-wrap::after{opacity:.55}
+.svc h3{font-size:20px;margin:0 0 10px;font-weight:600}
+.svc > p{color:var(--ink-3);font-size:14.6px;margin:0 0 18px;line-height:1.7}
+.svc ul{list-style:none;padding:0;margin:0 0 20px;display:flex;flex-direction:column;gap:9px}
+.svc li{font-size:13.8px;color:var(--ink-2);padding-left:24px;position:relative;line-height:1.55}
+.svc li::before{content:"";position:absolute;left:0;top:7px;width:13px;height:13px;border-radius:50%;background:rgba(56,224,245,.12);border:1px solid rgba(56,224,245,.4)}
+.svc li::after{content:"";position:absolute;left:4.2px;top:10.4px;width:4.4px;height:2.2px;border-left:1.6px solid var(--cyan);border-bottom:1.6px solid var(--cyan);transform:rotate(-45deg)}
+.svc .tag{margin-top:auto;font-family:'JetBrains Mono';font-size:11.5px;color:var(--ink-3);padding-top:16px;border-top:1px solid var(--line-soft);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.svc .tag b{color:var(--ink-2);font-weight:600}
+
+/* ============================================================
+   Proses
+   ============================================================ */
+.steps{position:relative;margin-top:60px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.steps::before{content:"";position:absolute;top:27px;left:6%;right:6%;height:1px;background:linear-gradient(90deg,transparent,rgba(139,92,246,.45),rgba(56,224,245,.45),transparent)}
+.step{position:relative;padding-top:0}
+.step .num{
+  width:54px;height:54px;border-radius:17px;display:grid;place-items:center;margin-bottom:20px;
+  font-family:'Sora';font-weight:700;font-size:18px;position:relative;z-index:2;
+  background:linear-gradient(160deg,rgba(22,26,40,1),rgba(10,12,20,1));
+  border:1px solid var(--line);color:var(--ink);
+  box-shadow:0 0 0 6px rgba(5,6,10,1),0 14px 34px -14px rgba(91,124,250,.6);
+}
+.step:hover .num{border-color:rgba(139,92,246,.55);color:var(--cyan)}
+.step h4{font-size:18px;margin:0 0 9px;font-weight:600}
+.step p{font-size:14.3px;color:var(--ink-3);margin:0 0 12px;line-height:1.7}
+.step .dur{font-family:'JetBrains Mono';font-size:11.5px;color:var(--violet);letter-spacing:.06em}
+
+/* ============================================================
+   Harga
+   ============================================================ */
+.toggle-wrap{display:flex;justify-content:center;margin:38px 0 8px}
+.toggle{display:inline-flex;padding:5px;border-radius:100px;background:var(--surface);border:1px solid var(--line);gap:4px;backdrop-filter:blur(14px)}
+.toggle button{padding:10px 22px;border-radius:100px;border:0;background:transparent;color:var(--ink-3);cursor:pointer;font-size:14px;font-weight:600;transition:.32s var(--ease)}
+.toggle button.on{background:var(--grad);color:#06070d;box-shadow:0 8px 24px -10px rgba(91,124,250,.9)}
+
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:34px;align-items:start}
+.plan{padding:32px 28px 30px;display:flex;flex-direction:column;height:100%}
+.plan.feature{
+  border-color:rgba(139,92,246,.45);
+  background:linear-gradient(165deg,rgba(139,92,246,.09),rgba(56,224,245,.045),rgba(255,255,255,.02));
+  box-shadow:var(--glow);transform:translateY(-8px);
+}
+.plan.feature:hover{transform:translateY(-13px)}
+.plan-badge{position:absolute;top:16px;right:16px;font-size:10.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;padding:6px 12px;border-radius:100px;background:var(--grad);color:#06070d}
+.plan h3{font-size:21px;margin:0 0 6px;font-weight:600}
+.plan .who{font-size:13.3px;color:var(--ink-3);margin:0 0 22px;min-height:40px;line-height:1.55}
+.price{display:flex;align-items:flex-end;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.price .cur{font-size:16px;color:var(--ink-2);margin-bottom:9px;font-weight:500}
+.price .amt{font-family:'Sora';font-size:clamp(34px,4.4vw,44px);font-weight:700;letter-spacing:-.05em;line-height:1}
+.price .per{font-size:13px;color:var(--ink-3);margin-bottom:8px}
+.price-was{font-size:13px;color:var(--ink-3);margin-bottom:22px}
+.price-was s{opacity:.65}
+.price-was b{color:var(--mint);font-weight:600;margin-left:6px}
+.plan ul{list-style:none;padding:0;margin:0 0 26px;display:flex;flex-direction:column;gap:11px;flex:1}
+.plan li{font-size:14px;color:var(--ink-2);padding-left:26px;position:relative;line-height:1.58}
+.plan li b{color:var(--ink);font-weight:600}
+.plan li::before{content:"";position:absolute;left:0;top:6px;width:15px;height:15px;border-radius:50%;background:rgba(139,92,246,.14);border:1px solid rgba(139,92,246,.4)}
+.plan li::after{content:"";position:absolute;left:4.6px;top:10px;width:5px;height:2.4px;border-left:1.7px solid var(--violet);border-bottom:1.7px solid var(--violet);transform:rotate(-45deg)}
+.plan.feature li::before{background:rgba(56,224,245,.14);border-color:rgba(56,224,245,.45)}
+.plan.feature li::after{border-color:var(--cyan)}
+.plan li.off{color:var(--ink-3);opacity:.6}
+.plan li.off::before{background:rgba(255,255,255,.05);border-color:var(--line)}
+.plan li.off::after{content:"×";border:0;left:4.6px;top:2px;transform:none;color:var(--ink-3);font-size:13px;width:auto;height:auto}
+.plan-foot{font-size:12px;color:var(--ink-3);text-align:center;margin-top:13px;line-height:1.5}
+
+/* Add-on & jaminan */
+.addon-wrap{margin-top:26px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);backdrop-filter:blur(16px);overflow:hidden}
+.addon-head{padding:22px 26px;border-bottom:1px solid var(--line-soft);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.addon-head h3{font-size:19px;margin:0;font-weight:600}
+.addon-head p{margin:3px 0 0;font-size:13.5px;color:var(--ink-3)}
+.addon-table{width:100%;border-collapse:collapse;font-size:14.2px}
+.addon-table th{text-align:left;padding:13px 26px;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3);font-weight:600;background:rgba(255,255,255,.022);border-bottom:1px solid var(--line-soft)}
+.addon-table td{padding:15px 26px;border-bottom:1px solid var(--line-soft);color:var(--ink-2);vertical-align:top}
+.addon-table tr:last-child td{border-bottom:0}
+.addon-table tr:hover td{background:rgba(255,255,255,.022)}
+.addon-table td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}
+.addon-table td:last-child{text-align:right;white-space:nowrap;font-family:'JetBrains Mono';font-size:13.2px;color:var(--cyan)}
+.addon-table td .sub{display:block;font-size:12.4px;color:var(--ink-3);font-weight:400;margin-top:3px;white-space:normal}
+.table-scroll{overflow-x:auto}
+
+.guarantee{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:26px}
+.g-item{padding:22px 22px;border-radius:var(--r-md);border:1px solid var(--line-soft);background:rgba(255,255,255,.022);display:flex;gap:14px;align-items:flex-start}
+.g-item .gi{width:36px;height:36px;flex:none;border-radius:11px;display:grid;place-items:center;background:var(--grad-soft);border:1px solid var(--line);font-size:16px}
+.g-item h5{margin:0 0 5px;font-size:14.6px;font-weight:600;font-family:'Sora'}
+.g-item p{margin:0;font-size:13.2px;color:var(--ink-3);line-height:1.6}
+
+/* ============================================================
+   Perbandingan
+   ============================================================ */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:52px}
+.cmp{padding:30px 28px;border-radius:var(--r-lg);border:1px solid var(--line-soft)}
+.cmp.before{background:rgba(255,255,255,.02)}
+.cmp.after{background:linear-gradient(160deg,rgba(56,224,245,.07),rgba(139,92,246,.06));border-color:rgba(56,224,245,.26)}
+.cmp h4{display:flex;align-items:center;gap:10px;margin:0 0 20px;font-size:17.5px;font-weight:600}
+.cmp h4 .pill{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 11px;border-radius:100px}
+.cmp.before .pill{background:rgba(251,191,36,.14);color:var(--amber)}
+.cmp.after .pill{background:rgba(74,222,128,.14);color:var(--mint)}
+.cmp ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:13px}
+.cmp li{font-size:14.4px;color:var(--ink-2);padding-left:25px;position:relative;line-height:1.6}
+.cmp.before li::before{content:"—";position:absolute;left:0;color:var(--amber);opacity:.8}
+.cmp.after li::before{content:"→";position:absolute;left:0;color:var(--mint)}
+
+/* ============================================================
+   Testimoni
+   ============================================================ */
+.tst-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:52px}
+.tst{padding:30px 28px}
+.stars{color:var(--amber);font-size:14px;letter-spacing:3px;margin-bottom:15px}
+.tst q{display:block;font-size:15.4px;color:var(--ink);line-height:1.78;font-style:normal;quotes:none;margin-bottom:22px}
+.tst q::before{content:"“";display:block;font-family:'Sora';font-size:44px;line-height:.4;color:rgba(139,92,246,.5);margin-bottom:14px}
+.tst-who{display:flex;align-items:center;gap:12px;padding-top:18px;border-top:1px solid var(--line-soft)}
+.avatar{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-family:'Sora';font-weight:700;font-size:15px;color:#06070d;background:var(--grad);flex:none}
+.tst-who b{display:block;font-size:14.3px;font-weight:600}
+.tst-who span{display:block;font-size:12.5px;color:var(--ink-3)}
+.tst .metric{margin-top:16px;font-family:'JetBrains Mono';font-size:12px;color:var(--mint);background:rgba(74,222,128,.08);border:1px solid rgba(74,222,128,.2);padding:8px 12px;border-radius:10px;display:inline-block}
+
+/* ============================================================
+   FAQ
+   ============================================================ */
+.faq{max-width:840px;margin:52px auto 0}
+.q{border:1px solid var(--line-soft);border-radius:var(--r-md);margin-bottom:11px;background:rgba(255,255,255,.02);overflow:hidden;transition:border-color .35s,background .35s}
+.q.open{border-color:rgba(139,92,246,.35);background:rgba(139,92,246,.045)}
+.q button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:20px 24px;background:transparent;border:0;color:var(--ink);cursor:pointer;text-align:left;font-size:15.8px;font-weight:600;font-family:'Sora';letter-spacing:-.02em}
+.q .ic{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);transition:transform .4s var(--ease),background .3s;font-size:15px;color:var(--ink-2)}
+.q.open .ic{transform:rotate(45deg);background:var(--grad);color:#06070d;border-color:transparent}
+.q .a{max-height:0;overflow:hidden;transition:max-height .5s var(--ease)}
+.q .a p{margin:0;padding:0 24px 22px;font-size:14.6px;color:var(--ink-2);line-height:1.78}
+
+/* ============================================================
+   CTA + Borang
+   ============================================================ */
+.cta-box{
+  position:relative;border-radius:var(--r-xl);padding:clamp(34px,5vw,58px);overflow:hidden;
+  border:1px solid rgba(139,92,246,.3);
+  background:linear-gradient(150deg,rgba(139,92,246,.14),rgba(56,224,245,.08),rgba(10,12,20,.9));
+  box-shadow:var(--shadow);
+}
+.cta-box::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,.3),transparent 65%);top:-260px;right:-140px;filter:blur(60px)}
+.cta-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,52px);position:relative;z-index:2;align-items:start}
+.cta-grid h2{font-size:clamp(27px,3.8vw,42px);margin:20px 0 14px;font-weight:600}
+.cta-list{list-style:none;padding:0;margin:26px 0 0;display:flex;flex-direction:column;gap:12px}
+.cta-list li{font-size:14.6px;color:var(--ink-2);padding-left:27px;position:relative}
+.cta-list li::before{content:"✓";position:absolute;left:0;color:var(--mint);font-weight:700}
+
+form{display:flex;flex-direction:column;gap:13px;background:rgba(6,8,14,.55);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px;backdrop-filter:blur(14px)}
+.field{display:flex;flex-direction:column;gap:7px}
+.field label{font-size:12.3px;color:var(--ink-3);font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+.field input,.field select,.field textarea{
+  padding:13px 15px;border-radius:13px;border:1px solid var(--line);
+  background:rgba(255,255,255,.035);color:var(--ink);font:inherit;font-size:14.6px;
+  transition:border-color .3s,background .3s,box-shadow .3s;width:100%;
+}
+.field textarea{resize:vertical;min-height:88px}
+.field input:focus,.field select:focus,.field textarea:focus{
+  outline:0;border-color:rgba(139,92,246,.6);background:rgba(255,255,255,.06);
+  box-shadow:0 0 0 4px rgba(139,92,246,.13);
+}
+.field input::placeholder,.field textarea::placeholder{color:#5c6480}
+.field select{appearance:none;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%236f7893' stroke-width='1.8'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 15px center}
+.field select option{background:#0b0e17;color:var(--ink)}
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.form-note{font-size:12.2px;color:var(--ink-3);text-align:center;line-height:1.5}
+
+/* ============================================================
+   Footer
+   ============================================================ */
+footer{border-top:1px solid var(--line-soft);padding:56px 0 32px;position:relative;z-index:2;background:rgba(5,6,10,.6)}
+.f-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:34px}
+.f-grid p{font-size:14px;color:var(--ink-3);max-width:34ch;margin:16px 0 20px;line-height:1.7}
+.f-col h5{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin:0 0 15px;font-weight:600;font-family:'Inter'}
+.f-col a{display:block;font-size:14.2px;color:var(--ink-2);padding:5px 0;transition:color .25s}
+.f-col a:hover{color:var(--cyan)}
+.socials{display:flex;gap:9px}
+.socials a{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);color:var(--ink-2);transition:.3s var(--ease)}
+.socials a:hover{background:var(--grad);color:#06070d;border-color:transparent;transform:translateY(-3px)}
+.f-bottom{margin-top:44px;padding-top:22px;border-top:1px solid var(--line-soft);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--ink-3)}
+
+/* WhatsApp float */
+.wa{
+  position:fixed;right:20px;bottom:20px;z-index:80;display:flex;align-items:center;gap:11px;
+  padding:13px 20px 13px 14px;border-radius:100px;font-weight:600;font-size:14.5px;
+  background:linear-gradient(135deg,#25d366,#16a34a);color:#04140a;
+  box-shadow:0 16px 42px -14px rgba(37,211,102,.85);transition:transform .35s var(--ease),box-shadow .35s;
+}
+.wa:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 22px 55px -14px rgba(37,211,102,1)}
+.wa svg{flex:none}
+
+/* ============================================================
+   Responsif
+   ============================================================ */
+@media (max-width:1000px){
+  .hero-grid{grid-template-columns:1fr;gap:48px}
+  .panel{transform:none}
+  .hero-visual:hover .panel{transform:none}
+  .price-grid{grid-template-columns:1fr;max-width:460px;margin-inline:auto}
+  .plan.feature{transform:none}
+  .plan.feature:hover{transform:translateY(-5px)}
+  .steps{grid-template-columns:repeat(2,1fr);gap:30px}
+  .steps::before{display:none}
+  .cta-grid{grid-template-columns:1fr}
+  .f-grid{grid-template-columns:1fr 1fr;gap:30px}
+  .nav-links{display:none}
+  .burger{display:flex}
+  .nav-cta .btn{display:none}
+}
+@media (max-width:660px){
+  body{font-size:16px}
+  .compare{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr;gap:26px}
+  .f-grid{grid-template-columns:1fr}
+  .stat-strip{grid-template-columns:1fr}
+  .row-2{grid-template-columns:1fr}
+  .float-chip.c1{right:-4px;top:-16px;font-size:11.5px}
+  .float-chip.c2{left:-8px;bottom:-16px;font-size:11.5px}
+  .hero-actions .btn{width:100%}
+  .wa span{display:none}
+  .wa{padding:15px;border-radius:50%}
+  .addon-table th,.addon-table td{padding-inline:18px}
+}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<div class="bg-canvas">
+  <canvas id="neural"></canvas>
+  <div class="aurora a1"></div>
+  <div class="aurora a2"></div>
+  <div class="aurora a3"></div>
+</div>
+<div class="grid-overlay"></div>
+<div class="noise"></div>
+
+<!-- ================= NAV ================= -->
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a href="#top" class="logo">
+      <span class="logo-mark">◈</span>
+      <span>Sata Morr<small>AI Automation Studio</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#servis">Servis</a>
+      <a href="#proses">Proses</a>
+      <a href="#harga">Harga</a>
+      <a href="#hasil">Hasil</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#hubungi" class="btn btn-ghost">Sesi Konsultasi Percuma</a>
+      <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#servis">Servis</a>
+  <a href="#proses">Proses</a>
+  <a href="#harga">Harga &amp; Pakej</a>
+  <a href="#hasil">Hasil Klien</a>
+  <a href="#faq">Soalan Lazim</a>
+  <a href="#hubungi" class="btn btn-primary">Dapatkan Sebut Harga</a>
+</div>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow"><span class="dot"></span>Slot Ogos 2026 — tinggal 3 kosong</span>
+
+      <h1>
+        <span class="line"><span>Bisnes anda patut</span></span>
+        <span class="line"><span>jalan <em class="grad-text" style="font-style:normal">walaupun</em></span></span>
+        <span class="line"><span>anda tidur.</span></span>
+      </h1>
+
+      <p class="lead">
+        Sata Morr bina website dan sistem AI automation yang tangkap lead, balas mesej, hantar
+        follow-up dan susun tempahan secara automatik. Anda urus bisnes — bukan urus inbox.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#hubungi" class="btn btn-primary btn-lg">Mula Dengan Audit Percuma
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
+        <a href="#harga" class="btn btn-ghost btn-lg">Lihat Pakej &amp; Harga</a>
+      </div>
+
+      <div class="hero-note">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 4L6 11l-3-3"/></svg>
+        Tiada kontrak jangka panjang · Bayar 50% dahulu · Siap dalam 14 hari bekerja
+      </div>
+
+      <div class="stat-strip">
+        <div class="stat"><b data-count="87">0</b><span>% masa admin dijimatkan setiap minggu</span></div>
+        <div class="stat"><b data-count="3" data-suffix="×">0</b><span>ganda lead ditutup dengan follow-up automatik</span></div>
+        <div class="stat"><b data-count="24" data-suffix="/7">0</b><span>sistem hidup, tak cuti, tak lupa balas</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="panel">
+        <div class="panel-bar">
+          <i></i><i></i><i></i>
+          <span class="title">Sata Morr · Automation Engine</span>
+        </div>
+        <div class="flow">
+          <div class="node">
+            <div class="ico">💬</div>
+            <div class="txt"><b>Lead masuk</b><span>WhatsApp · Instagram · Borang web</span></div>
+            <div class="tick">✓</div>
+          </div>
+          <div class="node">
+            <div class="ico">🧠</div>
+            <div class="txt"><b>AI baca &amp; layak-kan</b><span>Kenal pasti niat, budget dan urgency</span></div>
+            <div class="tick">✓</div>
+          </div>
+          <div class="node">
+            <div class="ico">⚡</div>
+            <div class="txt"><b>Balas dalam 8 saat</b><span>Guna nada &amp; bahasa jenama anda</span></div>
+            <div class="tick">✓</div>
+          </div>
+          <div class="node live">
+            <div class="ico">📅</div>
+            <div class="txt"><b>Tempahan diset</b><span>Terus masuk kalendar pasukan</span></div>
+            <div class="tick">●</div>
+          </div>
+          <div class="node">
+            <div class="ico">📊</div>
+            <div class="txt"><b>Rekod ke CRM</b><span>Follow-up 7 hari dijadualkan</span></div>
+            <div class="tick">✓</div>
+          </div>
+        </div>
+        <div class="panel-foot">
+          <span><span class="live-dot"></span>Sistem aktif</span>
+          <span class="mono">142 lead diproses hari ini</span>
+        </div>
+      </div>
+      <div class="float-chip c1">⚡ Respons purata <b>8 saat</b></div>
+      <div class="float-chip c2">📈 Kadar tutup <b>+218%</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MARQUEE ================= -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>Klinik &amp; Dental</span><span>Bengkel Automotif</span><span>Property Agent</span>
+    <span>F&amp;B / Katering</span><span>Kedai Online</span><span>Kontraktor Renovasi</span>
+    <span>Coach &amp; Konsultan</span><span>Spa &amp; Salon</span><span>Agensi Pelancongan</span>
+    <span>Klinik &amp; Dental</span><span>Bengkel Automotif</span><span>Property Agent</span>
+    <span>F&amp;B / Katering</span><span>Kedai Online</span><span>Kontraktor Renovasi</span>
+    <span>Coach &amp; Konsultan</span><span>Spa &amp; Salon</span><span>Agensi Pelancongan</span>
+  </div>
+</div>
+
+<!-- ================= MASALAH ================= -->
+<section id="masalah">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow"><span class="dot"></span>Bunyi macam bisnes anda?</span>
+      <h2 class="h-sec">Bukan bisnes anda lembab.<br>Sistem di belakangnya yang bocor.</h2>
+      <p class="lead">Kebanyakan bisnes kecil hilang duit bukan sebab kurang lead — tapi sebab lead yang ada tak diuruskan cukup laju.</p>
+    </div>
+
+    <div class="pain-grid">
+      <div class="pain rv"><span class="n">01 / KELAJUAN</span><h4>Lead sejuk sebelum sempat dibalas</h4><p>Prospek tanya pukul 11 malam, anda balas esok petang. Masa tu dia dah jumpa pesaing yang balas dalam dua minit.</p></div>
+      <div class="pain rv"><span class="n">02 / KEBOCORAN</span><h4>Follow-up tergantung pada ingatan</h4><p>80% sale datang selepas follow-up ke-4. Tapi kebanyakan orang berhenti selepas kali pertama sebab sibuk atau terlupa.</p></div>
+      <div class="pain rv"><span class="n">03 / MASA</span><h4>Tiga jam sehari habis kat kerja ulang</h4><p>Salin data, hantar invois, susun jadual, jawab soalan sama berulang kali. Kerja yang mesin patut buat.</p></div>
+      <div class="pain rv"><span class="n">04 / IMEJ</span><h4>Website nampak macam tahun 2014</h4><p>Loading lambat, tak sesuai di telefon, tak jelas apa yang dijual. Orang tutup tab sebelum baca perenggan kedua.</p></div>
+      <div class="pain rv"><span class="n">05 / DATA</span><h4>Tak tahu angka sebenar</h4><p>Berapa lead bulan ni? Yang mana tutup? Dari platform mana? Semua tersimpan dalam kepala, bukan dalam dashboard.</p></div>
+      <div class="pain rv"><span class="n">06 / SKALA</span><h4>Nak besar tapi terpaksa tambah staf</h4><p>Setiap kenaikan jualan bermakna tambah gaji. Sistem yang betul patut boleh handle dua kali ganda tanpa tambah orang.</p></div>
+    </div>
+
+    <div class="pain-after rv">
+      <div class="badge">◈</div>
+      <p><strong>Kami tak jual "AI" sebagai buzzword.</strong> Kami kesan di mana duit anda bocor, kemudian bina sistem khusus yang tutup lubang tu — dengan angka yang boleh anda lihat setiap minggu.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVIS ================= -->
+<section id="servis">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <span class="eyebrow"><span class="dot"></span>Apa yang kami bina</span>
+      <h2 class="h-sec">Enam sistem. Satu tujuan:<br>bisnes yang jalan sendiri.</h2>
+      <p class="lead">Setiap servis boleh berdiri sendiri, tapi paling berkuasa bila digabungkan jadi satu aliran kerja yang kemas.</p>
+    </div>
+
+    <div class="svc-grid">
+
+      <article class="card svc rv">
+        <div class="ico-wrap">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/><circle cx="12" cy="12" r="4"/></svg>
+        </div>
+        <h3>AI Automation Workflow</h3>
+        <p>Sambungkan semua aplikasi yang anda guna jadi satu rantaian yang berjalan tanpa disentuh.</p>
+        <ul>
+          <li>Aliran kerja custom (n8n / Make / Zapier)</li>
+          <li>Auto-routing lead ikut jenis &amp; nilai</li>
+          <li>Invois, resit dan reminder automatik</li>
+          <li>Sync antara WhatsApp, Sheets, CRM, e-mel</li>
+          <li>Notifikasi pasukan bila ada lead panas</li>
+        </ul>
+        <div class="tag"><span>Paling laris</span><b>dari RM2,500</b></div>
+      </article>
+
+      <article class="card svc rv">
+        <div class="ico-wrap">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 6.5h.01M9 6.5h.01"/></svg>
+        </div>
+        <h3>Website Yang Menjual</h3>
+        <p>Bukan sekadar cantik. Dibina untuk laju, ranking di Google, dan tukar pelawat jadi enquiry.</p>
+        <ul>
+          <li>Reka bentuk custom — bukan template pasaran</li>
+          <li>Skor PageSpeed 90+ di mobile</li>
+          <li>Struktur SEO asas &amp; schema markup</li>
+          <li>Copywriting Bahasa Melayu / English</li>
+          <li>CMS mudah — anda boleh edit sendiri</li>
+        </ul>
+        <div class="tag"><span>5–14 hari</span><b>dari RM1,800</b></div>
+      </article>
+
+      <article class="card svc rv">
+        <div class="ico-wrap">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 12a8 8 0 1 1-3.2-6.4"/><path d="M8 11h.01M12 11h.01M16 11h.01"/><path d="M4 20l2.5-3"/></svg>
+        </div>
+        <h3>Chatbot AI 24 Jam</h3>
+        <p>Ejen AI yang dilatih dengan maklumat bisnes anda — bukan jawapan generik dari internet.</p>
+        <ul>
+          <li>Dilatih dengan katalog, harga &amp; polisi anda</li>
+          <li>Faham Bahasa Melayu, English &amp; bahasa rojak</li>
+          <li>WhatsApp, Messenger, Instagram &amp; web</li>
+          <li>Hand-over ke manusia bila perlu</li>
+          <li>Rekod setiap perbualan untuk analisis</li>
+        </ul>
+        <div class="tag"><span>Latihan berterusan</span><b>dari RM1,900</b></div>
+      </article>
+
+      <article class="card svc rv">
+        <div class="ico-wrap">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 3v18h18"/><path d="M7 15l3.5-4 3 2.5L20 7"/></svg>
+        </div>
+        <h3>CRM &amp; Dashboard</h3>
+        <p>Semua lead, deal dan angka dalam satu skrin. Buat keputusan berdasarkan data, bukan agakan.</p>
+        <ul>
+          <li>Pipeline visual dari lead ke closing</li>
+          <li>Laporan automatik setiap Isnin pagi</li>
+          <li>Kiraan ROI setiap sumber trafik</li>
+          <li>Integrasi Google Sheets / Notion / Airtable</li>
+          <li>Akses berperingkat untuk pasukan</li>
+        </ul>
+        <div class="tag"><span>Setup + latihan</span><b>dari RM2,200</b></div>
+      </article>
+
+      <article class="card svc rv">
+        <div class="ico-wrap">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l2.2 5.6L20 10l-5.8 1.4L12 17l-2.2-5.6L4 10l5.8-1.4z"/><path d="M18 16l.9 2.1L21 19l-2.1.9L18 22l-.9-2.1L15 19l2.1-.9z"/></svg>
+        </div>
+        <h3>AI Content Engine</h3>
+        <p>Sistem yang hasilkan draf konten mingguan mengikut suara jenama anda, siap dijadualkan.</p>
+        <ul>
+          <li>Kalendar konten 30 hari auto-jana</li>
+          <li>Caption, carousel &amp; skrip video pendek</li>
+          <li>Artikel SEO 800–1,500 patah perkataan</li>
+          <li>Auto-post ke IG, FB, TikTok, LinkedIn</li>
+          <li>Panduan nada suara jenama disertakan</li>
+        </ul>
+        <div class="tag"><span>Bulanan</span><b>dari RM1,200/bln</b></div>
+      </article>
+
+      <article class="card svc rv">
+        <div class="ico-wrap">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9 15l2 2 4-4"/></svg>
+        </div>
+        <h3>Sistem Tempahan &amp; Bayaran</h3>
+        <p>Pelanggan tempah sendiri, bayar sendiri, dapat peringatan sendiri. Anda cuma muncul untuk kerja.</p>
+        <ul>
+          <li>Booking online dengan slot masa sebenar</li>
+          <li>Deposit auto via ToyyibPay / Stripe / FPX</li>
+          <li>Reminder WhatsApp H-1 &amp; H-3 jam</li>
+          <li>Kurangkan no-show sehingga 60%</li>
+          <li>Auto-invois &amp; resit selepas bayaran</li>
+        </ul>
+        <div class="tag"><span>Integrasi penuh</span><b>dari RM2,000</b></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROSES ================= -->
+<section id="proses">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <span class="eyebrow"><span class="dot"></span>Cara kami bekerja</span>
+      <h2 class="h-sec">Empat langkah. Tiada drama.</h2>
+      <p class="lead">Anda tahu apa yang berlaku setiap minggu, siapa buat apa, dan bila ia siap. Semua terpapar dalam papan projek yang anda boleh akses.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step rv">
+        <div class="num">01</div>
+        <h4>Audit &amp; Pemetaan</h4>
+        <p>Sesi 45 minit. Kami petakan aliran kerja semasa anda, kesan di mana masa dan duit bocor, kemudian tunjukkan potensi jimatan dalam angka.</p>
+        <span class="dur">HARI 1–2 · PERCUMA</span>
+      </div>
+      <div class="step rv">
+        <div class="num">02</div>
+        <h4>Blueprint Sistem</h4>
+        <p>Anda terima pelan bertulis: apa yang dibina, alat apa digunakan, kos bulanan sebenar, dan hasil yang dijangka. Lulus dulu, baru kami mula.</p>
+        <span class="dur">HARI 3–5</span>
+      </div>
+      <div class="step rv">
+        <div class="num">03</div>
+        <h4>Bina &amp; Uji</h4>
+        <p>Kami bina dalam sprint mingguan. Anda lihat progres setiap Jumaat. Setiap aliran diuji dengan data sebenar sebelum dilepaskan.</p>
+        <span class="dur">HARI 6–14</span>
+      </div>
+      <div class="step rv">
+        <div class="num">04</div>
+        <h4>Serah &amp; Optimum</h4>
+        <p>Latihan pasukan, rakaman video SOP, dan dokumentasi penuh. Lepas itu kami pantau, tala dan tingkatkan sistem sepanjang tempoh sokongan.</p>
+        <span class="dur">HARI 15 &amp; SETERUSNYA</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HARGA ================= -->
+<section id="harga">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <span class="eyebrow"><span class="dot"></span>Tawaran penuh · Harga terbuka</span>
+      <h2 class="h-sec">Pilih pakej. Semua harga di sini.</h2>
+      <p class="lead">Tiada kos tersembunyi, tiada "hubungi kami untuk harga". Apa yang anda nampak, itu yang anda bayar.</p>
+    </div>
+
+    <div class="toggle-wrap rv">
+      <div class="toggle" id="toggle">
+        <button class="on" data-mode="once">Bayar Sekali</button>
+        <button data-mode="retainer">Retainer Bulanan</button>
+      </div>
+    </div>
+
+    <!-- MODE: bayar sekali -->
+    <div class="price-grid" id="grid-once">
+
+      <article class="card plan rv">
+        <h3>Ignite</h3>
+        <p class="who">Untuk bisnes solo atau kecil yang baru nak keluar dari kerja manual.</p>
+        <div class="price"><span class="cur">RM</span><span class="amt">3,900</span><span class="per">bayar sekali</span></div>
+        <div class="price-was"><s>RM5,400</s><b>Jimat RM1,500</b></div>
+        <ul>
+          <li>Website <b>5 halaman</b> custom, mobile-first</li>
+          <li>Copywriting penuh (BM atau English)</li>
+          <li><b>2 aliran automation</b> pilihan anda</li>
+          <li>Chatbot AI asas untuk WhatsApp</li>
+          <li>Borang lead → Google Sheets + notifikasi</li>
+          <li>Setup Google Business Profile</li>
+          <li>SEO asas + sambungan Analytics</li>
+          <li>Latihan 1 jam + video SOP</li>
+          <li><b>Sokongan 30 hari</b> selepas serah</li>
+          <li class="off">Integrasi CRM lanjutan</li>
+          <li class="off">Sistem tempahan &amp; bayaran</li>
+        </ul>
+        <a href="#hubungi" class="btn btn-ghost btn-block" data-plan="Ignite">Pilih Ignite</a>
+        <p class="plan-foot">Siap dalam 10 hari bekerja · Deposit 50%</p>
+      </article>
+
+      <article class="card plan feature rv">
+        <span class="plan-badge">Paling Popular</span>
+        <h3>Momentum</h3>
+        <p class="who">Untuk bisnes yang dah ada aliran lead tetap dan nak berhenti bocor.</p>
+        <div class="price"><span class="cur">RM</span><span class="amt">8,500</span><span class="per">bayar sekali</span></div>
+        <div class="price-was"><s>RM12,000</s><b>Jimat RM3,500</b></div>
+        <ul>
+          <li><b>Semua dalam Ignite</b>, dan tambahan:</li>
+          <li>Website sehingga <b>12 halaman</b> + blog</li>
+          <li><b>6 aliran automation</b> merentas platform</li>
+          <li>Chatbot AI terlatih penuh (BM + English)</li>
+          <li>Multi-channel: WhatsApp, IG, FB, web</li>
+          <li>Setup CRM + pipeline visual</li>
+          <li><b>Sistem tempahan</b> + pembayaran online</li>
+          <li>Urutan follow-up automatik 7 hari</li>
+          <li>Dashboard prestasi masa nyata</li>
+          <li>Laporan automatik mingguan</li>
+          <li>Latihan pasukan 3 jam + pustaka SOP</li>
+          <li><b>Sokongan 90 hari</b> + tala prestasi</li>
+        </ul>
+        <a href="#hubungi" class="btn btn-primary btn-block" data-plan="Momentum">Pilih Momentum</a>
+        <p class="plan-foot">Siap dalam 14 hari bekerja · Boleh bayar 3 ansuran</p>
+      </article>
+
+      <article class="card plan rv">
+        <h3>Autonomy</h3>
+        <p class="who">Untuk syarikat dengan pasukan, banyak cawangan atau proses kompleks.</p>
+        <div class="price"><span class="cur">RM</span><span class="amt">18,000</span><span class="per">bermula dari</span></div>
+        <div class="price-was">Skop ditetapkan selepas audit teknikal</div>
+        <ul>
+          <li><b>Semua dalam Momentum</b>, dan tambahan:</li>
+          <li>Halaman &amp; aliran <b>tanpa had</b></li>
+          <li>Ejen AI khusus mengikut jabatan</li>
+          <li>Integrasi API sistem sedia ada / ERP</li>
+          <li>Sokongan multi-cawangan &amp; multi-user</li>
+          <li>Portal pelanggan berdaftar</li>
+          <li>Automasi dokumen &amp; e-tandatangan</li>
+          <li>Ramalan jualan berasaskan data</li>
+          <li>Semakan keselamatan &amp; sandaran berkala</li>
+          <li>Pengurus projek khusus</li>
+          <li>Panggilan strategi bulanan</li>
+          <li><b>Sokongan 12 bulan</b> + SLA 4 jam</li>
+        </ul>
+        <a href="#hubungi" class="btn btn-ghost btn-block" data-plan="Autonomy">Bincang Skop</a>
+        <p class="plan-foot">Jadual disusun ikut skop · Bayaran berperingkat</p>
+      </article>
+    </div>
+
+    <!-- MODE: retainer -->
+    <div class="price-grid" id="grid-retainer" style="display:none">
+
+      <article class="card plan rv">
+        <h3>Care</h3>
+        <p class="who">Untuk yang dah ada sistem dan cuma perlu ia sentiasa hidup dan terkini.</p>
+        <div class="price"><span class="cur">RM</span><span class="amt">890</span><span class="per">/ bulan</span></div>
+        <div class="price-was">Tiada kontrak · Batal bila-bila</div>
+        <ul>
+          <li>Hosting, domain &amp; SSL diuruskan</li>
+          <li>Sandaran harian + pemantauan uptime</li>
+          <li>Kemas kini keselamatan bulanan</li>
+          <li><b>2 jam</b> kerja perubahan sebulan</li>
+          <li>Pembaikan aliran yang tersekat</li>
+          <li>Laporan prestasi bulanan</li>
+          <li>Sokongan e-mel (respons 24 jam)</li>
+          <li class="off">Pembinaan aliran baharu</li>
+          <li class="off">Pengurusan konten</li>
+        </ul>
+        <a href="#hubungi" class="btn btn-ghost btn-block" data-plan="Care">Pilih Care</a>
+        <p class="plan-foot">Sesuai selepas projek Ignite</p>
+      </article>
+
+      <article class="card plan feature rv">
+        <span class="plan-badge">Nilai Terbaik</span>
+        <h3>Growth Partner</h3>
+        <p class="who">Kami jadi pasukan teknikal dan automation anda secara berterusan.</p>
+        <div class="price"><span class="cur">RM</span><span class="amt">2,400</span><span class="per">/ bulan</span></div>
+        <div class="price-was">Minimum 3 bulan · Kemudian bulanan</div>
+        <ul>
+          <li><b>Semua dalam Care</b>, dan tambahan:</li>
+          <li><b>10 jam</b> kerja pembangunan sebulan</li>
+          <li><b>2 aliran automation baharu</b> setiap bulan</li>
+          <li>Penalaan &amp; latihan semula chatbot</li>
+          <li>Ujian A/B halaman utama</li>
+          <li>Kalendar konten AI 30 hari</li>
+          <li>Panggilan strategi 60 minit sebulan</li>
+          <li>Saluran WhatsApp keutamaan</li>
+          <li>Dashboard ROI dikemas kini mingguan</li>
+        </ul>
+        <a href="#hubungi" class="btn btn-primary btn-block" data-plan="Growth Partner">Pilih Growth Partner</a>
+        <p class="plan-foot">Jam tidak terpakai boleh bawa ke bulan berikut</p>
+      </article>
+
+      <article class="card plan rv">
+        <h3>Scale</h3>
+        <p class="who">Untuk organisasi yang perlukan kapasiti dan tindak balas segera.</p>
+        <div class="price"><span class="cur">RM</span><span class="amt">5,900</span><span class="per">/ bulan</span></div>
+        <div class="price-was">Minimum 6 bulan</div>
+        <ul>
+          <li><b>Semua dalam Growth Partner</b>, dan tambahan:</li>
+          <li><b>30 jam</b> pembangunan sebulan</li>
+          <li>Aliran automation tanpa had</li>
+          <li>Pengurus akaun khusus</li>
+          <li>SLA respons <b>4 jam</b> waktu bekerja</li>
+          <li>Sesi latihan suku tahunan untuk pasukan</li>
+          <li>Persekitaran staging berasingan</li>
+          <li>Audit keselamatan suku tahunan</li>
+          <li>Bengkel strategi separuh hari setahun</li>
+        </ul>
+        <a href="#hubungi" class="btn btn-ghost btn-block" data-plan="Scale">Bincang Scale</a>
+        <p class="plan-foot">Termasuk sokongan hujung minggu untuk isu kritikal</p>
+      </article>
+    </div>
+
+    <!-- ADD-ON -->
+    <div class="addon-wrap rv">
+      <div class="addon-head">
+        <div>
+          <h3>Tambahan pilihan</h3>
+          <p>Boleh ditambah pada mana-mana pakej, bila-bila masa.</p>
+        </div>
+        <span class="eyebrow" style="text-transform:none;letter-spacing:.04em">Harga tetap · Tiada caj tersembunyi</span>
+      </div>
+      <div class="table-scroll">
+        <table class="addon-table">
+          <thead>
+            <tr><th>Item</th><th>Apa yang anda dapat</th><th style="text-align:right">Pelaburan</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Halaman tambahan</td><td>Reka bentuk + copywriting + mobile optimization<span class="sub">Termasuk 2 pusingan semakan</span></td><td>RM450 / halaman</td></tr>
+            <tr><td>Aliran automation</td><td>Satu aliran custom lengkap dengan ujian dan dokumentasi<span class="sub">Contoh: auto-invois, reminder deposit, routing lead</span></td><td>RM650 / aliran</td></tr>
+            <tr><td>Latihan chatbot lanjutan</td><td>Tambah 100 senario soalan jawab + penalaan nada<span class="sub">Sesuai untuk katalog produk besar</span></td><td>RM900</td></tr>
+            <tr><td>Identiti jenama</td><td>Logo, palet warna, tipografi, panduan penggunaan<span class="sub">3 konsep awal, 3 pusingan penghalusan</span></td><td>RM2,400</td></tr>
+            <tr><td>Fotografi &amp; video produk</td><td>Sesi setengah hari, 25 gambar diedit + 3 video pendek<span class="sub">Lembah Klang; luar kawasan dikenakan caj perjalanan</span></td><td>RM1,800</td></tr>
+            <tr><td>Migrasi kedai e-dagang</td><td>Pindah produk, pesanan dan pelanggan ke platform baharu<span class="sub">Sehingga 300 SKU</span></td><td>RM2,900</td></tr>
+            <tr><td>Setup iklan Meta / Google</td><td>Struktur kempen, piksel, audiens dan tracking penukaran<span class="sub">Belanja iklan tidak termasuk</span></td><td>RM1,600</td></tr>
+            <tr><td>Sesi pecut 1 hari</td><td>Satu hari penuh bersama pasukan kami untuk selesaikan satu masalah besar<span class="sub">Atas talian atau di pejabat anda</span></td><td>RM2,200 / hari</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- JAMINAN -->
+    <div class="guarantee">
+      <div class="g-item rv"><div class="gi">🛡️</div><div><h5>Jaminan 14 hari</h5><p>Kalau sistem tak berfungsi seperti dalam blueprint yang diluluskan, kami baiki percuma atau pulangkan deposit.</p></div></div>
+      <div class="g-item rv"><div class="gi">🔑</div><div><h5>Anda pemilik penuh</h5><p>Semua akaun, kod dan aliran didaftarkan atas nama anda. Tiada kunci, tiada tebusan.</p></div></div>
+      <div class="g-item rv"><div class="gi">📄</div><div><h5>Harga tetap tertulis</h5><p>Skop dan harga dikunci dalam perjanjian sebelum kerja bermula. Tiada kejutan di penghujung.</p></div></div>
+      <div class="g-item rv"><div class="gi">🎓</div><div><h5>Latihan disertakan</h5><p>Video SOP dan dokumentasi lengkap supaya pasukan anda boleh urus sendiri tanpa bergantung pada kami.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PERBANDINGAN ================= -->
+<section id="hasil">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow"><span class="dot"></span>Sebelum &amp; selepas</span>
+      <h2 class="h-sec">Perubahan yang klien rasa<br>dalam 30 hari pertama.</h2>
+    </div>
+
+    <div class="compare">
+      <div class="cmp before rv">
+        <h4><span class="pill">Sebelum</span> Semua bergantung pada anda</h4>
+        <ul>
+          <li>Balas mesej pelanggan sampai lewat malam</li>
+          <li>Lead tersimpan dalam chat, hilang dalam scroll</li>
+          <li>Follow-up bergantung mood dan ingatan</li>
+          <li>Invois ditaip satu per satu</li>
+          <li>Tak tahu iklan mana yang bawa duit</li>
+          <li>Cuti bermakna bisnes berhenti</li>
+        </ul>
+      </div>
+      <div class="cmp after rv">
+        <h4><span class="pill">Selepas</span> Sistem yang buat kerja</h4>
+        <ul>
+          <li>Setiap mesej dibalas dalam beberapa saat, 24 jam</li>
+          <li>Setiap lead direkod, dilabel dan diberi keutamaan</li>
+          <li>Urutan follow-up berjalan sendiri sampai tutup</li>
+          <li>Invois dan resit dihantar automatik selepas bayaran</li>
+          <li>Dashboard tunjuk ROI setiap saluran</li>
+          <li>Anda cuti, sistem terus tangkap tempahan</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tst-grid">
+      <article class="card tst rv">
+        <div class="stars">★★★★★</div>
+        <q>Dulu saya terlepas enquiry sebab tak sempat balas masa tengah buat rawatan. Sekarang chatbot dia yang layan, saya cuma buka kalendar dan semua slot dah penuh.</q>
+        <div class="tst-who"><div class="avatar">NR</div><div><b>Dr. Nurul R.</b><span>Klinik Pergigian · Shah Alam</span></div></div>
+        <div class="metric">Tempahan naik 64% dalam 2 bulan</div>
+      </article>
+
+      <article class="card tst rv">
+        <div class="stars">★★★★★</div>
+        <q>Yang paling saya suka, dia orang tak cakap teknikal sangat. Terus tunjuk berapa jam saya boleh jimat dan berapa nilainya. Lepas tu memang jadi macam yang dia janji.</q>
+        <div class="tst-who"><div class="avatar">FZ</div><div><b>Faizal Z.</b><span>Bengkel &amp; Servis Kereta · Puchong</span></div></div>
+        <div class="metric">Jimat ~15 jam admin seminggu</div>
+      </article>
+
+      <article class="card tst rv">
+        <div class="stars">★★★★★</div>
+        <q>Website lama saya loading 9 saat. Yang baru bawah 2 saat dan terus naik ranking Google untuk kawasan saya. Enquiry organik masuk tiap-tiap minggu sekarang.</q>
+        <div class="tst-who"><div class="avatar">SL</div><div><b>Sarah L.</b><span>Katering &amp; Event · Petaling Jaya</span></div></div>
+        <div class="metric">Trafik organik +3.1× dalam 90 hari</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <span class="eyebrow"><span class="dot"></span>Soalan lazim</span>
+      <h2 class="h-sec">Perkara yang orang tanya<br>sebelum mula.</h2>
+    </div>
+
+    <div class="faq">
+      <div class="q rv"><button>Saya tak faham teknologi langsung. Boleh ke?<span class="ic">+</span></button>
+        <div class="a"><p>Boleh, dan itu memang majoriti klien kami. Anda tak perlu tahu apa itu API atau webhook. Kerja anda cuma jelaskan bagaimana bisnes anda beroperasi sekarang — selebihnya kami uruskan. Bila siap, anda dapat video tutorial ringkas dalam Bahasa Melayu untuk setiap bahagian yang anda perlu sentuh.</p></div>
+      </div>
+      <div class="q rv"><button>Berapa lama sampai saya nampak hasil?<span class="ic">+</span></button>
+        <div class="a"><p>Sistem asas biasanya hidup dalam 10–14 hari bekerja. Kesan pertama yang klien rasa adalah masa respons — dari berjam-jam turun ke beberapa saat, dan itu berlaku pada hari pertama sistem hidup. Untuk kesan pada jualan, kebanyakan klien nampak perubahan jelas dalam kitaran 30–60 hari, bergantung pada volum lead sedia ada.</p></div>
+      </div>
+      <div class="q rv"><button>Ada kos bulanan tersembunyi tak?<span class="ic">+</span></button>
+        <div class="a"><p>Tiada dari pihak kami. Tapi ada kos pihak ketiga yang perlu anda tahu awal-awal: hosting dan domain (RM25–RM90 sebulan), langganan platform automation kalau anda pilih Make atau Zapier (RM40–RM200 sebulan), dan kredit AI untuk chatbot (biasanya RM30–RM150 sebulan ikut volum mesej). Semua angka ini kami senaraikan dalam blueprint sebelum anda bayar sesen pun, dan kami boleh cadangkan susunan yang lebih jimat kalau bajet ketat.</p></div>
+      </div>
+      <div class="q rv"><button>Saya dah ada website. Kena buat baru ke?<span class="ic">+</span></button>
+        <div class="a"><p>Tak semestinya. Kalau website sedia ada masih laju dan struktur dia elok, kami boleh terus pasang lapisan automation dan chatbot di atasnya. Kami akan audit dulu dan beritahu jujur — kalau tak perlu ganti, kami takkan cadangkan ganti. Bila kami cadangkan bina baru, kami akan tunjukkan sebab teknikalnya (contohnya skor kelajuan, isu mobile, atau platform yang dah tak disokong).</p></div>
+      </div>
+      <div class="q rv"><button>Data pelanggan saya selamat tak?<span class="ic">+</span></button>
+        <div class="a"><p>Semua akaun didaftarkan atas nama syarikat anda, bukan kami. Kami guna platform yang mematuhi standard industri, aktifkan pengesahan dua faktor, dan hadkan capaian ikut peranan. Selepas projek siap, anda boleh tarik balik akses kami bila-bila masa. Untuk projek yang melibatkan data sensitif, kami boleh tandatangan NDA sebelum sesi audit lagi.</p></div>
+      </div>
+      <div class="q rv"><button>Kalau sistem rosak selepas serah, macam mana?<span class="ic">+</span></button>
+        <div class="a"><p>Setiap pakej datang dengan tempoh sokongan (30 hari untuk Ignite, 90 hari untuk Momentum, 12 bulan untuk Autonomy). Dalam tempoh itu, apa-apa kerosakan pada apa yang kami bina dibaiki percuma. Selepas tempoh tersebut, anda boleh ambil pakej Care atau bayar ikut jam. Sistem kami juga dipantau automatik — selalunya kami tahu ada masalah sebelum anda perasan.</p></div>
+      </div>
+      <div class="q rv"><button>Boleh bayar ansuran?<span class="ic">+</span></button>
+        <div class="a"><p>Boleh. Standard kami 50% deposit dan 50% semasa serahan. Untuk pakej Momentum ke atas, kami boleh pecahkan kepada tiga ansuran mengikut milestone: mula projek, siap pembinaan, dan serahan akhir. Untuk Autonomy, jadual bayaran disusun ikut fasa projek.</p></div>
+      </div>
+      <div class="q rv"><button>Anda handle bisnes dalam industri saya ke?<span class="ic">+</span></button>
+        <div class="a"><p>Kami paling banyak bekerja dengan klinik, bengkel, F&amp;B, hartanah, kontraktor dan bisnes servis. Tapi prinsipnya sama untuk mana-mana bisnes yang bergantung pada enquiry dan tempahan. Kalau industri anda betul-betul luar biasa, kami akan beritahu terus terang semasa sesi audit sama ada kami sesuai atau tidak — dan kalau tidak, kami cuba rujuk anda kepada orang yang lebih sesuai.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA / HUBUNGI ================= -->
+<section id="hubungi">
+  <div class="wrap">
+    <div class="cta-box rv">
+      <div class="cta-grid">
+        <div>
+          <span class="eyebrow"><span class="dot"></span>Langkah seterusnya</span>
+          <h2>Ambil audit percuma.<br>Tak suka, tak payah teruskan.</h2>
+          <p class="lead">Sesi 45 minit atas talian. Kami tengok aliran kerja anda sekarang dan tunjukkan tiga tempat paling cepat boleh diperbaiki — walaupun anda akhirnya tak ambil servis kami.</p>
+          <ul class="cta-list">
+            <li>Peta aliran kerja semasa anda, dalam bentuk visual</li>
+            <li>Anggaran jam dan ringgit yang boleh dijimatkan sebulan</li>
+            <li>Cadangan pakej dengan harga tepat, bertulis</li>
+            <li>Tiada tekanan jualan, tiada panggilan berulang</li>
+          </ul>
+          <div class="hero-note" style="margin-top:26px">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 4L6 11l-3-3"/></svg>
+            Biasanya kami balas dalam masa 2 jam waktu bekerja
+          </div>
+        </div>
+
+        <form id="leadForm" novalidate>
+          <div class="field">
+            <label for="nama">Nama anda</label>
+            <input id="nama" name="nama" type="text" placeholder="Contoh: Aiman Hakim" required />
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="fon">No. WhatsApp</label>
+              <input id="fon" name="fon" type="tel" placeholder="012-345 6789" required />
+            </div>
+            <div class="field">
+              <label for="emel">E-mel</label>
+              <input id="emel" name="emel" type="email" placeholder="nama@bisnes.com" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="bisnes">Jenis bisnes</label>
+            <input id="bisnes" name="bisnes" type="text" placeholder="Contoh: Klinik gigi, bengkel, katering" />
+          </div>
+          <div class="field">
+            <label for="pakej">Pakej yang diminati</label>
+            <select id="pakej" name="pakej">
+              <option>Belum pasti — nak audit dulu</option>
+              <option>Ignite — RM3,900</option>
+              <option>Momentum — RM8,500</option>
+              <option>Autonomy — dari RM18,000</option>
+              <option>Care — RM890/bulan</option>
+              <option>Growth Partner — RM2,400/bulan</option>
+              <option>Scale — RM5,900/bulan</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="mesej">Apa masalah paling menyusahkan sekarang?</label>
+            <textarea id="mesej" name="mesej" placeholder="Ceritakan sikit — contohnya lead tak sempat dibalas, atau terlalu banyak kerja manual."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block btn-lg">Hantar &amp; Tempah Sesi Audit</button>
+          <p class="form-note">Butang ini akan buka WhatsApp dengan mesej yang sudah siap ditaip.<br>Maklumat anda tidak dikongsi dengan pihak ketiga.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <a href="#top" class="logo"><span class="logo-mark">◈</span><span>Sata Morr<small>AI Automation Studio</small></span></a>
+        <p>Kami bina sistem AI dan website yang buat kerja berulang, supaya anda boleh fokus pada kerja yang betul-betul penting.</p>
+        <div class="socials">
+          <a href="#" aria-label="WhatsApp"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.1-.7.2-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-1.7-.9-2.9-1.6-4-3.6-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.6s-.7-1.6-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.1 1.3 3.3c.2.2 2.3 3.5 5.6 4.9 2.1.9 2.9.9 3.9.8.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.2-.6-.4M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2m0 18.2c-1.6 0-3.2-.4-4.5-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="3.6"/><path d="M17.2 6.8h.01"/></svg></a>
+          <a href="#" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5A2.5 2.5 0 1 0 5 8.5a2.5 2.5 0 0 0 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-.95 1.83-1.95 3.75-1.95 4 0 4.75 2.5 4.75 5.8V21H17.6v-5.6c0-1.35-.03-3.1-1.9-3.1s-2.2 1.47-2.2 3v5.7H9z"/></svg></a>
+          <a href="#" aria-label="E-mel"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M3 7l9 6 9-6"/></svg></a>
+        </div>
+      </div>
+      <div class="f-col">
+        <h5>Servis</h5>
+        <a href="#servis">AI Automation</a><a href="#servis">Website</a><a href="#servis">Chatbot AI</a>
+        <a href="#servis">CRM &amp; Dashboard</a><a href="#servis">Sistem Tempahan</a>
+      </div>
+      <div class="f-col">
+        <h5>Syarikat</h5>
+        <a href="#proses">Cara Kami Kerja</a><a href="#harga">Harga</a><a href="#hasil">Hasil Klien</a><a href="#faq">FAQ</a>
+      </div>
+      <div class="f-col">
+        <h5>Hubungi</h5>
+        <a href="#hubungi">Audit Percuma</a>
+        <a href="#">hello@satamorr.com</a>
+        <a href="#">+60 12-345 6789</a>
+        <a href="#">Isnin–Jumaat · 9 pagi–6 petang</a>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <span>© <span id="yr">2026</span> Sata Morr. Hak cipta terpelihara.</span>
+      <span class="mono">Dibina dengan sistem, bukan kebetulan.</span>
+    </div>
+  </div>
+</footer>
+
+<a href="#hubungi" class="wa" id="waBtn" aria-label="Hubungi kami di WhatsApp">
+  <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.1-.7.2-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-1.7-.9-2.9-1.6-4-3.6-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.6s-.7-1.6-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.1 1.3 3.3c.2.2 2.3 3.5 5.6 4.9 2.1.9 2.9.9 3.9.8.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.2-.6-.4M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2m0 18.2c-1.6 0-3.2-.4-4.5-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2"/></svg>
+  <span>WhatsApp Kami</span>
+</a>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---- Nombor WhatsApp (tukar di sini sahaja) ---- */
+  var WA = '60123456789';
+
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Tahun ---------- */
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  /* ---------- Progress bar + nav ---------- */
+  var nav = document.getElementById('nav'), bar = document.getElementById('progress'), ticking = false;
+  function onScroll(){
+    var y = window.scrollY;
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (h > 0 ? (y / h) * 100 : 0) + '%';
+    nav.classList.toggle('scrolled', y > 40);
+    ticking = false;
+  }
+  window.addEventListener('scroll', function(){
+    if(!ticking){ requestAnimationFrame(onScroll); ticking = true; }
+  }, {passive:true});
+  onScroll();
+
+  /* ---------- Menu mobile ---------- */
+  var burger = document.getElementById('burger'), menu = document.getElementById('mobileMenu');
+  function closeMenu(){ burger.classList.remove('open'); menu.classList.remove('open'); burger.setAttribute('aria-expanded','false'); }
+  burger.addEventListener('click', function(){
+    var open = menu.classList.toggle('open');
+    burger.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', closeMenu); });
+  document.addEventListener('click', function(e){
+    if(menu.classList.contains('open') && !menu.contains(e.target) && !burger.contains(e.target)) closeMenu();
+  });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeMenu(); });
+
+  /* ---------- Reveal on scroll ---------- */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, {threshold:.14, rootMargin:'0px 0px -60px 0px'});
+
+  function observeRv(root){
+    (root || document).querySelectorAll('.rv:not(.in)').forEach(function(el, i){
+      el.style.transitionDelay = Math.min(i * 55, 330) + 'ms';
+      io.observe(el);
+    });
+  }
+  observeRv();
+
+  /* ---------- Kilauan kad ikut kursor ---------- */
+  document.addEventListener('pointermove', function(e){
+    var card = e.target.closest ? e.target.closest('.card') : null;
+    if(!card) return;
+    var r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }, {passive:true});
+
+  /* ---------- Counter ---------- */
+  var counters = document.querySelectorAll('[data-count]');
+  var cio = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(!en.isIntersecting) return;
+      var el = en.target, target = parseFloat(el.dataset.count), suffix = el.dataset.suffix || '';
+      if(reduced){ el.textContent = target + suffix; cio.unobserve(el); return; }
+      var start = performance.now(), dur = 1500;
+      (function tick(now){
+        var p = Math.min((now - start) / dur, 1);
+        var eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(target * eased) + (p === 1 ? suffix : '');
+        if(p < 1) requestAnimationFrame(tick);
+      })(start);
+      cio.unobserve(el);
+    });
+  }, {threshold:.5});
+  counters.forEach(function(c){ cio.observe(c); });
+
+  /* ---------- FAQ ---------- */
+  document.querySelectorAll('.q').forEach(function(q){
+    var btn = q.querySelector('button'), ans = q.querySelector('.a');
+    btn.addEventListener('click', function(){
+      var isOpen = q.classList.contains('open');
+      document.querySelectorAll('.q.open').forEach(function(o){
+        o.classList.remove('open');
+        o.querySelector('.a').style.maxHeight = null;
+      });
+      if(!isOpen){
+        q.classList.add('open');
+        ans.style.maxHeight = ans.scrollHeight + 'px';
+      }
+    });
+  });
+
+  /* ---------- Toggle harga ---------- */
+  var toggle = document.getElementById('toggle');
+  var gOnce = document.getElementById('grid-once');
+  var gRet  = document.getElementById('grid-retainer');
+  toggle.addEventListener('click', function(e){
+    var b = e.target.closest('button');
+    if(!b) return;
+    toggle.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x === b); });
+    var once = b.dataset.mode === 'once';
+    gOnce.style.display = once ? '' : 'none';
+    gRet.style.display  = once ? 'none' : '';
+    observeRv(once ? gOnce : gRet);
+    (once ? gOnce : gRet).querySelectorAll('.rv').forEach(function(el){ el.classList.add('in'); });
+  });
+
+  /* ---------- Butang pakej → isi borang ---------- */
+  document.querySelectorAll('[data-plan]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var sel = document.getElementById('pakej');
+      var want = b.dataset.plan;
+      Array.prototype.forEach.call(sel.options, function(o){
+        if(o.text.indexOf(want) === 0) sel.value = o.value;
+      });
+      setTimeout(function(){ document.getElementById('nama').focus({preventScroll:true}); }, 700);
+    });
+  });
+
+  /* ---------- Borang → WhatsApp ---------- */
+  var form = document.getElementById('leadForm');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = function(id){ return document.getElementById(id).value.trim(); };
+    var nama = v('nama'), fon = v('fon');
+    if(!nama || !fon){
+      (!nama ? document.getElementById('nama') : document.getElementById('fon')).focus();
+      return;
+    }
+    var teks =
+      'Hai Sata Morr! Saya nak tempah sesi audit percuma.\n\n' +
+      '• Nama: ' + nama + '\n' +
+      '• WhatsApp: ' + fon + '\n' +
+      (v('emel')   ? '• E-mel: ' + v('emel') + '\n' : '') +
+      (v('bisnes') ? '• Bisnes: ' + v('bisnes') + '\n' : '') +
+      '• Pakej: ' + document.getElementById('pakej').value + '\n' +
+      (v('mesej')  ? '\nMasalah semasa:\n' + v('mesej') : '');
+    window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(teks), '_blank', 'noopener');
+  });
+
+  document.getElementById('waBtn').addEventListener('click', function(e){
+    e.preventDefault();
+    window.open('https://wa.me/' + WA + '?text=' +
+      encodeURIComponent('Hai Sata Morr, saya nak tanya pasal servis AI automation & website.'),
+      '_blank', 'noopener');
+  });
+
+  /* ---------- Rangkaian neural latar ---------- */
+  var cv = document.getElementById('neural');
+  if(cv && !reduced){
+    var ctx = cv.getContext('2d'), pts = [], W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var mouse = {x:-9999, y:-9999};
+
+    function resize(){
+      W = cv.clientWidth; H = cv.clientHeight;
+      cv.width = W * dpr; cv.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var count = Math.min(Math.round((W * H) / 20000), 90);
+      pts = [];
+      for(var i = 0; i < count; i++){
+        pts.push({
+          x: Math.random() * W, y: Math.random() * H,
+          vx: (Math.random() - .5) * .28, vy: (Math.random() - .5) * .28,
+          r: Math.random() * 1.5 + .7
+        });
+      }
+    }
+
+    function draw(){
+      ctx.clearRect(0, 0, W, H);
+      for(var i = 0; i < pts.length; i++){
+        var p = pts[i];
+        p.x += p.vx; p.y += p.vy;
+        if(p.x < 0 || p.x > W) p.vx *= -1;
+        if(p.y < 0 || p.y > H) p.vy *= -1;
+
+        for(var j = i + 1; j < pts.length; j++){
+          var q = pts[j], dx = p.x - q.x, dy = p.y - q.y, d = Math.sqrt(dx*dx + dy*dy);
+          if(d < 130){
+            ctx.strokeStyle = 'rgba(120,150,255,' + (0.13 * (1 - d/130)) + ')';
+            ctx.lineWidth = .7;
+            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+          }
+        }
+
+        var mdx = p.x - mouse.x, mdy = p.y - mouse.y, md = Math.sqrt(mdx*mdx + mdy*mdy);
+        var near = md < 170;
+        ctx.fillStyle = near ? 'rgba(90,220,245,' + (0.75 * (1 - md/170) + 0.2) + ')' : 'rgba(150,170,230,.32)';
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+
+        if(near){
+          ctx.strokeStyle = 'rgba(139,92,246,' + (0.2 * (1 - md/170)) + ')';
+          ctx.lineWidth = .8;
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+        }
+      }
+      requestAnimationFrame(draw);
+    }
+
+    window.addEventListener('resize', resize);
+    window.addEventListener('pointermove', function(e){ mouse.x = e.clientX; mouse.y = e.clientY; }, {passive:true});
+    window.addEventListener('pointerleave', function(){ mouse.x = mouse.y = -9999; });
+    resize(); draw();
+  }
+
+})();
+</script>
+</body>
+</html>
