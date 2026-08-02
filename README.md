@@ -1,4 +1,4 @@
-# Sata Morr — Landing Page
+# EMD Agency — Landing Page
 
 Landing page single-file untuk servis **AI Automation & Website**. Tema gelap moden dengan aura teknologi AI: rangkaian neural interaktif di latar, aurora gradient, glassmorphism, dan animasi reveal semasa scroll.
 
