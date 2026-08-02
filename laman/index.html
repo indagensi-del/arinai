@@ -1,0 +1,481 @@
+<!doctype html>
+<!--
+  Landing page IND Agensi. Satu fail, tiada dependency luar, boleh deploy terus.
+
+  PERLU DISAHKAN OLEH IND SEBELUM LIVE:
+  1. {{NO_WHATSAPP}}   ganti dengan nombor sebenar, format 60XXXXXXXXX
+  2. Harga Tapak, Pelancaran dan Automasi AI kini tertulis "Sebut harga".
+     Tukar kepada angka sebenar bila disahkan. Enjin RM600 sebulan sudah sahih.
+  3. Semua senarai skop dalam bahagian Tawaran adalah DRAF untuk kelulusan IND.
+     Ia janji kepada pelanggan, jadi baca satu per satu sebelum laman ini live.
+  4. Jawapan dalam bahagian Soalan Lazim juga draf, terutama tempoh siap kerja.
+  5. Nama jenama diandaikan IND Agensi. Tukar kalau salah.
+-->
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IND Agensi | Laman Web dan Automasi AI untuk Bisnes Johor</title>
+<meta name="description" content="Kami bina laman web dan sistem automasi AI untuk bengkel, kedai makan dan bisnes servis di Johor. Pelanggan jumpa anda dahulu, bukan pesaing.">
+<meta name="theme-color" content="#070B09">
+<meta property="og:title" content="IND Agensi | Laman Web dan Automasi AI">
+<meta property="og:description" content="Laman web yang menjual. Automasi yang tak pernah tidur.">
+<meta property="og:type" content="website">
+<script>document.documentElement.className+=" js";</script>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#070B09; --bg2:#0B100D;
+  --panel:rgba(255,255,255,.035);
+  --panel2:rgba(255,255,255,.055);
+  --line:rgba(255,255,255,.09);
+  --line2:rgba(255,255,255,.16);
+  --teks:#E9EEEB; --pudar:#93A199; --pudar2:#6E7C75;
+  --hijau:#34D399; --hijau2:#10B981; --hijau-gelap:#14532D;
+  --amber:#F59E0B; --amber2:#D97706;
+  --sans:ui-sans-serif,system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
+  --r:14px;
+  --wrap:1140px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--teks);
+  font-family:var(--sans); font-size:16.5px; line-height:1.72;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+a{color:inherit}
+h1,h2,h3{line-height:1.12; letter-spacing:-.025em; margin:0; font-weight:800}
+p{margin:0}
+
+/* ---------- latar ---------- */
+.lapis{position:fixed; inset:0; pointer-events:none; z-index:0}
+.grid{
+  background-image:
+    linear-gradient(rgba(52,211,153,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(52,211,153,.055) 1px,transparent 1px);
+  background-size:68px 68px;
+  -webkit-mask-image:radial-gradient(ellipse 90% 55% at 50% 0%,#000 30%,transparent 92%);
+  mask-image:radial-gradient(ellipse 90% 55% at 50% 0%,#000 30%,transparent 92%);
+}
+.sinar{position:absolute; border-radius:50%; filter:blur(90px); opacity:.5}
+.s1{width:620px; height:620px; top:-260px; left:50%; margin-left:-460px;
+  background:radial-gradient(circle,rgba(16,185,129,.5),transparent 68%); animation:apung 22s ease-in-out infinite}
+.s2{width:520px; height:520px; top:60px; right:-190px;
+  background:radial-gradient(circle,rgba(245,158,11,.26),transparent 68%); animation:apung 27s ease-in-out infinite reverse}
+.s3{width:700px; height:700px; top:1500px; left:-280px;
+  background:radial-gradient(circle,rgba(20,83,45,.6),transparent 70%); animation:apung 32s ease-in-out infinite}
+@keyframes apung{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(40px,52px,0)}}
+.bintik{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+  opacity:.035; mix-blend-mode:overlay;
+}
+.kandungan{position:relative; z-index:1}
+
+/* ---------- susun atur ---------- */
+.balut{width:100%; max-width:var(--wrap); margin:0 auto; padding:0 24px}
+section{padding:108px 0; position:relative}
+.tajuk-blok{max-width:660px; margin-bottom:52px}
+.eyebrow{
+  font-family:var(--mono); font-size:11.5px; letter-spacing:.24em; text-transform:uppercase;
+  color:var(--hijau); display:flex; align-items:center; gap:11px; margin-bottom:18px;
+}
+.eyebrow::before{content:""; width:26px; height:1px; background:var(--hijau); opacity:.7}
+h2{font-size:clamp(29px,4.4vw,45px); margin-bottom:16px}
+.tajuk-blok p{color:var(--pudar); font-size:17.5px}
+
+/* ---------- nav ---------- */
+header{position:sticky; top:0; z-index:60; transition:background .3s,border-color .3s,backdrop-filter .3s;
+  border-bottom:1px solid transparent}
+header.lekat{background:rgba(7,11,9,.82); backdrop-filter:blur(16px); border-bottom-color:var(--line)}
+.nav{display:flex; align-items:center; justify-content:space-between; height:70px}
+.logo{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:-.02em; font-size:18px; text-decoration:none}
+.logo i{width:11px; height:11px; border-radius:50%; background:var(--hijau); box-shadow:0 0 14px var(--hijau); font-style:normal;
+  animation:denyut 2.6s ease-in-out infinite}
+@keyframes denyut{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(.82)}}
+.pautan{display:flex; gap:32px; font-size:14.5px}
+.pautan a{color:var(--pudar); text-decoration:none; transition:color .2s; position:relative}
+.pautan a:hover{color:var(--teks)}
+.pautan a::after{content:""; position:absolute; left:0; bottom:-5px; width:0; height:1px; background:var(--hijau); transition:width .25s}
+.pautan a:hover::after{width:100%}
+@media(max-width:860px){.pautan{display:none}}
+
+/* ---------- butang ---------- */
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:9px;
+  font-weight:700; font-size:15px; text-decoration:none; padding:14px 26px; border-radius:10px;
+  border:1px solid transparent; transition:transform .18s,box-shadow .25s,background .25s,border-color .25s; white-space:nowrap}
+.btn:active{transform:translateY(1px)}
+.btn-utama{background:linear-gradient(180deg,var(--amber),var(--amber2)); color:#170E01;
+  box-shadow:0 8px 26px -8px rgba(245,158,11,.65)}
+.btn-utama:hover{box-shadow:0 12px 34px -8px rgba(245,158,11,.8); transform:translateY(-2px)}
+.btn-hantu{border-color:var(--line2); color:var(--teks); background:var(--panel)}
+.btn-hantu:hover{border-color:var(--hijau); background:rgba(52,211,153,.09)}
+.btn-kecil{padding:10px 18px; font-size:14px}
+
+/* ---------- hero ---------- */
+.hero{padding:96px 0 84px; text-align:center}
+.lencana{display:inline-flex; align-items:center; gap:9px; padding:7px 15px; border-radius:999px;
+  border:1px solid var(--line2); background:var(--panel); font-family:var(--mono);
+  font-size:11.5px; letter-spacing:.13em; text-transform:uppercase; color:var(--pudar); margin-bottom:30px}
+.lencana i{width:6px; height:6px; border-radius:50%; background:var(--hijau); box-shadow:0 0 10px var(--hijau); font-style:normal}
+h1{font-size:clamp(38px,7vw,74px); letter-spacing:-.038em; margin-bottom:24px}
+.serlah{background:linear-gradient(100deg,var(--hijau) 8%,var(--amber) 92%);
+  -webkit-background-clip:text; background-clip:text; color:transparent}
+.hero-sub{max-width:620px; margin:0 auto 38px; color:var(--pudar); font-size:19px}
+.hero-btn{display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-bottom:52px}
+.tali{display:flex; gap:34px; justify-content:center; flex-wrap:wrap;
+  font-family:var(--mono); font-size:12.5px; color:var(--pudar2); letter-spacing:.05em}
+.tali span{display:flex; align-items:center; gap:8px}
+.tali span::before{content:""; width:5px; height:5px; border-radius:50%; background:var(--hijau); opacity:.8}
+
+/* ---------- kad am ---------- */
+.kad{background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:30px;
+  transition:border-color .3s,background .3s,transform .3s; position:relative; overflow:hidden}
+.kad:hover{border-color:var(--line2); background:var(--panel2); transform:translateY(-3px)}
+.kad h3{font-size:19.5px; margin-bottom:10px}
+.kad p{color:var(--pudar); font-size:15.5px}
+
+.jaringan{display:grid; gap:18px}
+.j2{grid-template-columns:repeat(2,1fr)}
+.j4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:980px){.j4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){.j2,.j4{grid-template-columns:1fr}}
+
+/* ---------- masalah ---------- */
+.masalah .kad{padding:26px}
+.no{font-family:var(--mono); font-size:12px; color:var(--amber); letter-spacing:.14em; margin-bottom:14px; display:block}
+
+/* ---------- servis ---------- */
+.tiang{padding:38px}
+.tiang .ikon{width:46px; height:46px; border-radius:11px; display:grid; place-items:center; margin-bottom:20px;
+  background:rgba(52,211,153,.12); border:1px solid rgba(52,211,153,.28)}
+.tiang .ikon svg{width:22px; height:22px; stroke:var(--hijau); fill:none; stroke-width:1.7}
+.tiang.amb .ikon{background:rgba(245,158,11,.12); border-color:rgba(245,158,11,.3)}
+.tiang.amb .ikon svg{stroke:var(--amber)}
+.senarai{list-style:none; padding:0; margin:20px 0 0; display:grid; gap:10px}
+.senarai li{display:flex; gap:11px; align-items:flex-start; font-size:15.5px; color:var(--pudar)}
+.senarai li::before{content:""; flex:none; width:16px; height:16px; margin-top:5px; border-radius:4px;
+  background:rgba(52,211,153,.14); border:1px solid rgba(52,211,153,.4);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2334D399' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+  background-size:11px; background-position:center; background-repeat:no-repeat}
+
+/* ---------- tawaran ---------- */
+.pakej{display:flex; flex-direction:column; padding:32px 28px}
+.pakej.pilih{border-color:rgba(52,211,153,.42); background:rgba(52,211,153,.055)}
+.pakej.pilih::after{content:"PALING LARIS"; position:absolute; top:14px; right:14px;
+  background:var(--hijau2); color:#04150D; font-family:var(--mono); font-size:9.5px; font-weight:700;
+  letter-spacing:.12em; padding:5px 11px; border-radius:999px; white-space:nowrap}
+.pakej.pilih .nama{padding-right:96px}
+.pakej .nama{font-family:var(--mono); font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--hijau); margin-bottom:12px}
+.pakej.amb .nama{color:var(--amber)}
+.harga{display:flex; align-items:baseline; gap:7px; margin-bottom:6px}
+.harga b{font-size:33px; font-weight:800; letter-spacing:-.03em}
+.harga small{color:var(--pudar2); font-size:14px; font-weight:500}
+.harga.tanya b{font-size:24px; color:var(--teks)}
+.untuk{color:var(--pudar); font-size:14.5px; margin-bottom:20px; padding-bottom:20px; border-bottom:1px dashed var(--line)}
+.pakej .senarai{flex:1}
+.pakej .btn{margin-top:26px; width:100%}
+
+/* ---------- langkah ---------- */
+.langkah{position:relative; padding-left:0}
+.langkah .kad{padding:28px 24px}
+.langkah .bil{font-family:var(--mono); font-size:34px; font-weight:800; color:transparent;
+  -webkit-text-stroke:1.2px rgba(52,211,153,.55); line-height:1; margin-bottom:16px; display:block}
+
+/* ---------- faq ---------- */
+.faq{max-width:800px; margin:0 auto}
+details{border:1px solid var(--line); border-radius:12px; background:var(--panel); margin-bottom:12px; overflow:hidden}
+details[open]{border-color:var(--line2); background:var(--panel2)}
+summary{cursor:pointer; padding:20px 54px 20px 24px; font-weight:700; font-size:16.5px; list-style:none; position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:""; position:absolute; right:22px; top:50%; width:11px; height:11px; margin-top:-7px;
+  border-right:2px solid var(--hijau); border-bottom:2px solid var(--hijau);
+  transform:rotate(45deg); transition:transform .25s}
+details[open] summary::after{transform:rotate(-135deg); margin-top:-3px}
+details p{padding:0 24px 22px; color:var(--pudar); font-size:15.5px}
+
+/* ---------- cta akhir ---------- */
+.cta-akhir{text-align:center; border:1px solid var(--line2); border-radius:22px; padding:64px 32px;
+  background:
+    radial-gradient(ellipse 70% 130% at 50% 0%,rgba(52,211,153,.16),transparent 70%),
+    var(--panel);
+  position:relative; overflow:hidden}
+.cta-akhir h2{margin-bottom:14px}
+.cta-akhir p{color:var(--pudar); max-width:520px; margin:0 auto 32px; font-size:17.5px}
+.nota{margin-top:22px; font-family:var(--mono); font-size:12px; color:var(--pudar2); letter-spacing:.04em}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line); padding:44px 0 56px; margin-top:24px}
+.kaki{display:flex; justify-content:space-between; gap:22px; flex-wrap:wrap; align-items:center;
+  font-size:14px; color:var(--pudar2)}
+.kaki a{color:var(--pudar); text-decoration:none}
+.kaki a:hover{color:var(--hijau)}
+
+/* ---------- reveal ----------
+   Disembunyikan hanya bila JavaScript hidup. Tanpa JS, semua kandungan
+   kekal nampak. Laman jualan tidak boleh jadi kosong sebab satu skrip gagal. */
+.js .rv{opacity:0; transform:translateY(22px); transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+.js .rv.in{opacity:1; transform:none}
+
+:focus-visible{outline:2px solid var(--hijau); outline-offset:3px; border-radius:6px}
+
+@media(max-width:720px){
+  section{padding:76px 0}
+  .balut{padding:0 18px}
+  .hero{padding:64px 0 56px}
+  .tali{gap:18px; font-size:11.5px}
+  .cta-akhir{padding:48px 22px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important; transition:none!important; scroll-behavior:auto!important}
+  .js .rv{opacity:1; transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="lapis grid"></div>
+<div class="lapis"><div class="sinar s1"></div><div class="sinar s2"></div><div class="sinar s3"></div></div>
+<div class="lapis bintik"></div>
+
+<div class="kandungan">
+
+<header id="atas">
+  <div class="balut nav">
+    <a class="logo" href="#atas"><i></i>IND Agensi</a>
+    <nav class="pautan">
+      <a href="#servis">Servis</a>
+      <a href="#tawaran">Tawaran</a>
+      <a href="#cara">Cara Kerja</a>
+      <a href="#soalan">Soalan</a>
+    </nav>
+    <a class="btn btn-utama btn-kecil" href="https://wa.me/{{NO_WHATSAPP}}">WhatsApp</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="balut">
+    <div class="lencana rv"><i></i>Automasi AI &amp; Laman Web &middot; Johor</div>
+    <h1 class="rv">Laman web yang menjual.<br><span class="serlah">Automasi yang tak tidur.</span></h1>
+    <p class="hero-sub rv">Kami bina kehadiran online untuk bengkel, kedai makan dan bisnes servis di Johor. Pelanggan jumpa anda dahulu, bukan kedai sebelah.</p>
+    <div class="hero-btn rv">
+      <a class="btn btn-utama" href="https://wa.me/{{NO_WHATSAPP}}">Dapatkan Audit Percuma</a>
+      <a class="btn btn-hantu" href="#tawaran">Tengok Tawaran</a>
+    </div>
+    <div class="tali rv">
+      <span>Bengkel automotif</span>
+      <span>Restoran &amp; kedai kopi</span>
+      <span>Bisnes servis tempatan</span>
+    </div>
+  </div>
+</section>
+
+<!-- MASALAH -->
+<section class="masalah">
+  <div class="balut">
+    <div class="tajuk-blok rv">
+      <div class="eyebrow">Kenapa pelanggan tak jumpa anda</div>
+      <h2>Kerja anda bagus. Google tak tahu pun.</h2>
+      <p>Empat perkara ini yang paling kerap kami jumpa bila audit bisnes tempatan di Johor.</p>
+    </div>
+    <div class="jaringan j4">
+      <div class="kad rv"><span class="no">01</span><h3>Tiada dalam carian</h3><p>Orang taip nama servis anda di telefon, tiga pesaing muncul dahulu. Nama anda entah di mana.</p></div>
+      <div class="kad rv"><span class="no">02</span><h3>Review tersangkut</h3><p>Pelanggan puas hati tapi tak pernah diminta tulis review. Pesaing ada 40, anda ada 6.</p></div>
+      <div class="kad rv"><span class="no">03</span><h3>Profil separuh siap</h3><p>Jam operasi kosong, foto lama, tiada pautan. Orang ragu sebelum sempat telefon.</p></div>
+      <div class="kad rv"><span class="no">04</span><h3>Mesej tak terjawab</h3><p>WhatsApp masuk waktu anda tengah kerja. Dua jam kemudian pelanggan dah pergi tempat lain.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIS -->
+<section id="servis">
+  <div class="balut">
+    <div class="tajuk-blok rv">
+      <div class="eyebrow">Apa yang kami buat</div>
+      <h2>Dua bahagian yang saling menyokong</h2>
+      <p>Satu tarik orang masuk. Satu lagi pastikan tiada yang terlepas bila mereka sampai.</p>
+    </div>
+    <div class="jaringan j2">
+      <div class="kad tiang rv">
+        <div class="ikon"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="15" rx="2.5"/><path d="M2.5 9h19M6.5 6.5h.01M9.5 6.5h.01"/></svg></div>
+        <h3>Laman Web</h3>
+        <p>Laman yang laju, senang dibaca di telefon, dan terikat terus ke profil Google anda.</p>
+        <ul class="senarai">
+          <li>Reka bentuk mesra telefon, sebab di situ pelanggan anda berada</li>
+          <li>Muat naik pantas walaupun talian perlahan</li>
+          <li>Butang WhatsApp di setiap bahagian penting</li>
+          <li>Terhubung dengan Google Business Profile</li>
+        </ul>
+      </div>
+      <div class="kad tiang amb rv">
+        <div class="ikon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M9.5 10.5 7 7.5M14.5 10.5 17 7.5M9.5 13.5 7 16.5M14.5 13.5 17 16.5"/></svg></div>
+        <h3>Automasi AI</h3>
+        <p>Sistem yang menyambut pelanggan bila anda tengah sibuk di bawah kereta atau depan dapur.</p>
+        <ul class="senarai">
+          <li>Balasan automatik untuk soalan yang sama berulang kali</li>
+          <li>Tempahan slot atau meja tanpa perlu bertukar mesej panjang</li>
+          <li>Peringatan susulan kepada pelanggan yang belum balas</li>
+          <li>Jemputan review dihantar selepas kerja siap</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TAWARAN -->
+<section id="tawaran">
+  <div class="balut">
+    <div class="tajuk-blok rv">
+      <div class="eyebrow">Tawaran</div>
+      <h2>Pilih ikut keadaan bisnes anda sekarang</h2>
+      <p>Tak perlu ambil semua. Kami cadang yang mana satu selepas tengok kedudukan anda di Google.</p>
+    </div>
+    <div class="jaringan j4">
+
+      <div class="kad pakej rv">
+        <div class="nama">Tapak</div>
+        <div class="harga tanya"><b>Sebut harga</b></div>
+        <p class="untuk">Untuk bisnes yang belum ada laman web, atau pautan lama yang dah mati.</p>
+        <ul class="senarai">
+          <li>Laman web siap pasang</li>
+          <li>Domain dan hosting diuruskan</li>
+          <li>Butang WhatsApp terus ke telefon anda</li>
+          <li>Disambung ke profil Google</li>
+        </ul>
+        <a class="btn btn-hantu" href="https://wa.me/{{NO_WHATSAPP}}">Tanya Tapak</a>
+      </div>
+
+      <div class="kad pakej pilih rv">
+        <div class="nama">Enjin</div>
+        <div class="harga"><b>RM600</b><small>sebulan</small></div>
+        <p class="untuk">Untuk bisnes yang profil Google dah ada tapi tak bergerak.</p>
+        <ul class="senarai">
+          <li>Profil dikemas kini dan dijaga</li>
+          <li>Google Post berkala</li>
+          <li>Sistem kutip review dari pelanggan</li>
+          <li>Laporan bulanan bernombor</li>
+        </ul>
+        <a class="btn btn-utama" href="https://wa.me/{{NO_WHATSAPP}}">Mula dengan Enjin</a>
+      </div>
+
+      <div class="kad pakej rv">
+        <div class="nama">Pelancaran</div>
+        <div class="harga tanya"><b>Sebut harga</b></div>
+        <p class="untuk">Untuk bisnes baru yang belum buka, atau baru buka dan belum wujud di Google.</p>
+        <ul class="senarai">
+          <li>Profil Google dibina dari kosong</li>
+          <li>Set foto dan maklumat asas</li>
+          <li>Kategori dan kawasan servis ditetapkan betul</li>
+          <li>Bulan pertama dipantau rapat</li>
+        </ul>
+        <a class="btn btn-hantu" href="https://wa.me/{{NO_WHATSAPP}}">Tanya Pelancaran</a>
+      </div>
+
+      <div class="kad pakej amb rv">
+        <div class="nama">Automasi AI</div>
+        <div class="harga tanya"><b>Sebut harga</b></div>
+        <p class="untuk">Untuk bisnes yang mesej masuk banyak tapi tak sempat dijawab.</p>
+        <ul class="senarai">
+          <li>Pembantu balasan WhatsApp</li>
+          <li>Aliran tempahan automatik</li>
+          <li>Susulan lead yang senyap</li>
+          <li>Jemputan review selepas servis</li>
+        </ul>
+        <a class="btn btn-hantu" href="https://wa.me/{{NO_WHATSAPP}}">Tanya Automasi</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CARA KERJA -->
+<section id="cara">
+  <div class="balut">
+    <div class="tajuk-blok rv">
+      <div class="eyebrow">Cara kerja</div>
+      <h2>Empat langkah, tiada istilah teknikal</h2>
+      <p>Anda teruskan urus bisnes. Bahagian skrin kami yang uruskan.</p>
+    </div>
+    <div class="jaringan j4 langkah">
+      <div class="kad rv"><span class="bil">01</span><h3>Audit</h3><p>Kami semak kedudukan anda di Google dan bandingkan dengan pesaing berdekatan.</p></div>
+      <div class="kad rv"><span class="bil">02</span><h3>Cadangan</h3><p>Anda dapat senarai apa yang patut dibaiki dahulu, dengan sebab kenapa ia didahulukan.</p></div>
+      <div class="kad rv"><span class="bil">03</span><h3>Bina</h3><p>Kami pasang dan uji semuanya. Anda tak perlu sentuh apa-apa bahagian teknikal.</p></div>
+      <div class="kad rv"><span class="bil">04</span><h3>Jaga</h3><p>Laporan bulanan bernombor supaya anda nampak sendiri apa yang bergerak.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOALAN -->
+<section id="soalan">
+  <div class="balut">
+    <div class="tajuk-blok rv" style="max-width:none;text-align:center;margin-left:auto;margin-right:auto">
+      <div class="eyebrow" style="justify-content:center">Soalan lazim</div>
+      <h2>Yang selalu ditanya</h2>
+    </div>
+    <div class="faq">
+      <details class="rv"><summary>Saya tak reti teknikal langsung. Susah tak?</summary><p>Tak susah, sebab bahagian itu bukan kerja anda. Yang kami perlukan dari anda cuma maklumat bisnes dan kelulusan bila kami tunjuk draf. Selebihnya kami buat.</p></details>
+      <details class="rv"><summary>Automasi AI ni buat apa sebenarnya?</summary><p>Ia jawab mesej pelanggan bila anda tak sempat. Soalan macam harga, waktu buka, lokasi dan tempahan slot boleh dijawab terus. Bila soalan jadi serius, ia serahkan balik kepada anda.</p></details>
+      <details class="rv"><summary>Kalau saya dah ada laman web?</summary><p>Kalau laman itu masih elok dan laju, kami tak jual laman baru kepada anda. Kami tengok bahagian mana yang lemah, selalunya profil Google, dan cadang Enjin sahaja.</p></details>
+      <details class="rv"><summary>Bila boleh nampak hasil?</summary><p>Kami tak janji tarikh, sebab kedudukan carian bergantung pada kawasan dan pesaing. Yang kami janji ialah laporan bulanan bernombor supaya anda nampak pergerakan sebenar, naik atau turun.</p></details>
+      <details class="rv"><summary>Boleh berhenti bila-bila?</summary><p>Boleh. Enjin bayaran bulanan. Beritahu kami sebelum kitaran berikutnya dan ia berhenti di situ.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section>
+  <div class="balut">
+    <div class="cta-akhir rv">
+      <h2>Mula dengan audit percuma</h2>
+      <p>Hantar nama bisnes dan lokasi anda. Kami semak kedudukan Google anda dan beritahu apa yang kami jumpa, tanpa sebarang bayaran.</p>
+      <a class="btn btn-utama" href="https://wa.me/{{NO_WHATSAPP}}">WhatsApp Kami Sekarang</a>
+      <div class="nota">Balasan pada waktu bekerja. Tiada panggilan jualan berulang.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="balut kaki">
+    <div><strong style="color:var(--teks)">IND Agensi</strong> &middot; Johor, Malaysia</div>
+    <div><a href="https://wa.me/{{NO_WHATSAPP}}">WhatsApp</a> &middot; <a href="#tawaran">Tawaran</a> &middot; <a href="#soalan">Soalan</a></div>
+  </div>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var h=document.querySelector('header');
+  var onScroll=function(){ h.classList.toggle('lekat', window.scrollY>12); };
+  onScroll(); addEventListener('scroll',onScroll,{passive:true});
+
+  var kurang = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var item=document.querySelectorAll('.rv');
+  if(kurang || !('IntersectionObserver' in window)){
+    item.forEach(function(e){ e.classList.add('in'); });
+    return;
+  }
+  var io=new IntersectionObserver(function(rows){
+    rows.forEach(function(r){
+      if(r.isIntersecting){ r.target.classList.add('in'); io.unobserve(r.target); }
+    });
+  },{threshold:.12, rootMargin:'0px 0px -8% 0px'});
+  item.forEach(function(e,i){
+    e.style.transitionDelay=(Math.min(i,6)*55)+'ms';
+    io.observe(e);
+  });
+
+  // Jaring keselamatan. Kalau pemerhati tak sempat berjalan atas sebab apa pun,
+  // dedahkan semuanya supaya tiada bahagian laman yang tinggal tak nampak.
+  setTimeout(function(){
+    document.querySelectorAll('.rv:not(.in)').forEach(function(e){
+      e.style.transitionDelay='0ms'; e.classList.add('in');
+    });
+  },2200);
+})();
+</script>
+
+</body>
+</html>
