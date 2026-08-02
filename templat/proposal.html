@@ -1,0 +1,190 @@
+<!doctype html>
+<!--
+  Templat proposal prospect IND Agensi.
+
+  Token untuk diganti:
+    {{NAMA_BISNES}}     nama seperti tertulis di Google
+    {{LOKASI}}          bandar atau kawasan
+    {{KATEGORI}}        "Bengkel Automotif" atau "F&B"
+    {{TARIKH}}          contoh: 2 Ogos 2026
+    {{NO_RUJUKAN}}      contoh: IND-2026-014
+    {{BLOK_DIAGNOSIS}}  ulang .baris untuk setiap finding
+    {{BLOK_IMPAK}}      perenggan impak, bahasa konservatif
+    {{BLOK_PAKEJ}}      ulang .pakej untuk setiap pakej yang dicadang
+    {{NO_WHATSAPP}}     format antarabangsa tanpa +, contoh: 60123456789
+    {{TEKS_WHATSAPP}}   mesej pratulis, URL-encoded
+
+  Peraturan: tiada angka yang tidak disahkan, tiada kos dalaman, tiada em dash.
+-->
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposal IND Agensi | {{NAMA_BISNES}}</title>
+<style>
+  :root{
+    color-scheme: light;
+    --hijau:#14532D;
+    --hijau-muda:#2F6B45;
+    --amber:#D97706;
+    --kertas:#EDE9E0;
+    --kad:#FAF7F0;
+    --teks:#1C1917;
+    --pudar:#6B6459;
+    --garis:#D6D3D1;
+    --mono: ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
+    --sans: ui-sans-serif,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; padding:28px 16px 56px;
+    background:var(--kertas); color:var(--teks);
+    font-family:var(--mono); font-size:14px; line-height:1.65;
+    -webkit-print-color-adjust:exact; print-color-adjust:exact;
+  }
+  .resit{
+    position:relative; max-width:720px; margin:0 auto;
+    background:var(--kad); padding:44px 34px 40px;
+    box-shadow:0 10px 30px rgba(28,25,23,.10);
+  }
+  .resit::before,.resit::after{
+    content:""; position:absolute; left:0; right:0; height:10px;
+  }
+  .resit::before{
+    top:0;
+    background-image:radial-gradient(circle at 10px 0,var(--kertas) 9.5px,transparent 10px);
+    background-size:20px 20px;
+  }
+  .resit::after{
+    bottom:0;
+    background-image:radial-gradient(circle at 10px 10px,var(--kertas) 9.5px,transparent 10px);
+    background-size:20px 20px;
+  }
+
+  .jenama{font-family:var(--sans); font-weight:800; font-size:19px;
+    letter-spacing:.16em; text-transform:uppercase; color:var(--hijau)}
+  .sub{font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:var(--pudar); margin-top:3px}
+
+  .meta{margin-top:22px; padding:14px 0; border-top:1px dashed var(--garis); border-bottom:1px dashed var(--garis)}
+  .meta div{display:flex; gap:12px; justify-content:space-between}
+  .meta span:first-child{color:var(--pudar); text-transform:uppercase; font-size:11px; letter-spacing:.1em; padding-top:2px}
+  .meta span:last-child{text-align:right; font-weight:700}
+
+  h2{font-family:var(--sans); font-size:12px; letter-spacing:.2em; text-transform:uppercase;
+    color:var(--hijau); margin:34px 0 14px; display:flex; align-items:center; gap:10px}
+  h2::after{content:""; flex:1; height:1px; background:var(--garis)}
+
+  .baris{display:flex; gap:14px; padding:11px 0; border-bottom:1px dotted var(--garis)}
+  .tanda{flex:none; width:20px; height:20px; margin-top:1px; border-radius:50%;
+    background:var(--amber); color:#fff; font-family:var(--sans); font-weight:800;
+    font-size:12px; line-height:20px; text-align:center}
+  .baris p{margin:0}
+  .baris b{display:block; font-family:var(--sans); font-size:14px; margin-bottom:2px}
+  .sumber{display:block; margin-top:4px; font-size:11px; color:var(--pudar)}
+
+  .impak{background:#fff; border-left:3px solid var(--amber); padding:16px 18px; margin-top:4px}
+  .impak p{margin:0 0 10px} .impak p:last-child{margin:0}
+
+  .pakej{border:1px solid var(--garis); background:#fff; padding:18px; margin-bottom:12px}
+  .pakej .atas{display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin-bottom:8px}
+  .pakej h3{margin:0; font-family:var(--sans); font-size:17px; letter-spacing:.04em; color:var(--hijau)}
+  .harga{font-family:var(--sans); font-weight:800; font-size:16px; white-space:nowrap}
+  .pakej ul{margin:10px 0 0; padding-left:18px} .pakej li{margin-bottom:5px}
+  .sebab{margin:0; font-size:13px; color:var(--pudar)}
+
+  .cta{margin-top:34px; text-align:center}
+  .cta a{display:inline-block; background:var(--amber); color:#1C1917; text-decoration:none;
+    font-family:var(--sans); font-weight:800; font-size:15px; letter-spacing:.06em;
+    padding:15px 34px; border-radius:2px; box-shadow:0 3px 0 #A45806}
+  .cta small{display:block; margin-top:12px; color:var(--pudar); font-size:11.5px}
+
+  .cop{margin-top:34px; display:flex; justify-content:flex-end}
+  .cop div{transform:rotate(-7deg); border:2.5px solid var(--hijau); color:var(--hijau);
+    font-family:var(--sans); font-weight:800; font-size:11px; letter-spacing:.18em;
+    text-transform:uppercase; padding:9px 16px; opacity:.8; text-align:center; line-height:1.35}
+  .cop span{display:block; font-size:9px; letter-spacing:.1em; opacity:.75}
+
+  .kaki{margin-top:26px; padding-top:16px; border-top:1px dashed var(--garis);
+    text-align:center; font-size:11px; color:var(--pudar); line-height:1.7}
+
+  @media (max-width:520px){
+    body{padding:14px 10px 34px}
+    .resit{padding:34px 20px 32px}
+    .meta div{flex-direction:column; gap:0}
+    .meta span:last-child{text-align:left}
+    .pakej .atas{flex-direction:column}
+  }
+  @media print{
+    @page{margin:12mm}
+    body{background:#fff; padding:0}
+    .resit{box-shadow:none; max-width:none}
+    .cta a{box-shadow:none; border:1.5px solid #A45806}
+  }
+</style>
+</head>
+<body>
+<article class="resit">
+
+  <header>
+    <div class="jenama">IND Agensi</div>
+    <div class="sub">Proposal Kehadiran Google</div>
+  </header>
+
+  <section class="meta">
+    <div><span>Untuk</span><span>{{NAMA_BISNES}}</span></div>
+    <div><span>Lokasi</span><span>{{LOKASI}}</span></div>
+    <div><span>Kategori</span><span>{{KATEGORI}}</span></div>
+    <div><span>Tarikh</span><span>{{TARIKH}}</span></div>
+    <div><span>Rujukan</span><span>{{NO_RUJUKAN}}</span></div>
+  </section>
+
+  <h2>Apa yang kami jumpa</h2>
+  <!-- {{BLOK_DIAGNOSIS}} : ulang blok .baris di bawah untuk setiap finding.
+       Nombor dalam .tanda naik 1, 2, 3. Setiap angka mesti ada .sumber. -->
+  <div class="baris">
+    <div class="tanda">1</div>
+    <p>
+      <b>{{TAJUK_FINDING}}</b>
+      {{HURAIAN_FINDING}}
+      <span class="sumber">Sumber: {{SUMBER_DATA}}</span>
+    </p>
+  </div>
+
+  <h2>Apa kesannya</h2>
+  <div class="impak">
+    {{BLOK_IMPAK}}
+  </div>
+
+  <h2>Cadangan kami</h2>
+  <!-- {{BLOK_PAKEJ}} : ulang .pakej untuk setiap pakej yang dicadang.
+       Kalau harga belum disahkan dalam memori/pakej.md, buang <span class="harga">
+       terus. Jangan tulis harga tekaan. -->
+  <div class="pakej">
+    <div class="atas">
+      <h3>{{NAMA_PAKEJ}}</h3>
+      <div class="harga">{{HARGA_PAKEJ}}</div>
+    </div>
+    <p class="sebab">{{KENAPA_PAKEJ_INI}}</p>
+    <ul>
+      <li>{{SKOP_1}}</li>
+      <li>{{SKOP_2}}</li>
+    </ul>
+  </div>
+
+  <div class="cta">
+    <a href="https://wa.me/{{NO_WHATSAPP}}?text={{TEKS_WHATSAPP}}">WhatsApp Kami</a>
+    <small>Tekan butang di atas untuk terus berbual dengan kami di WhatsApp.</small>
+  </div>
+
+  <div class="cop">
+    <div>Disemak IND Agensi<span>{{TARIKH}}</span></div>
+  </div>
+
+  <footer class="kaki">
+    Angka dalam dokumen ini diambil dari paparan awam Google pada {{TARIKH}}.<br>
+    Kedudukan carian berubah dari semasa ke semasa.
+  </footer>
+
+</article>
+</body>
+</html>
